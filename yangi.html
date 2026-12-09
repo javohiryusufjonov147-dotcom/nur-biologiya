@@ -993,7 +993,8 @@ function homeBlocks(){
   const ic=(k)=>`<svg viewBox="0 0 24 24">${ICONS[k]}</svg>`;
   let h="";
   if(state.isTeacher){
-    h+=`<div class="pcard" style="cursor:default"><div class="pl">Reytingdagi faol oʻquvchi</div><div class="pbig">${state.board.length}</div></div>`;
+    h+=`<div class="pcard" style="cursor:default"><div class="pl">Reytingdagi faol oʻquvchi</div><div class="pbig">${state.board.length}</div></div>
+      <button class="nurbar" id="nurBtn" type="button"><span>☄️ <b>Nur va faollik sahifasi</b></span><span>Koʻrib chiqish ›</span></button>`;
   }else{
     const SL=stageList(P.path), ix=stageIdx(P.grow||0), st=SL[ix];
     h+=`<button class="pcard" id="pcardBtn" type="button" aria-label="Mening sayyoram"><div class="prow"><div><div class="pl">Bugungi reja · ${mins}/${norm} daqiqa</div><div class="pbig">${pc}%</div></div>
@@ -1027,9 +1028,9 @@ async function renderNur(){
   const v=$("view"); v.innerHTML=head("Faollik")+SPIN; $("bk").onclick=()=>go("home");
   await nurSync();
   const [ud,nl,ps]=await Promise.all([
-    sb.from("usage_days").select("day,seconds").order("day",{ascending:true}).limit(800),
-    sb.from("nur_log").select("kind,ref,amount,created_at").order("created_at",{ascending:false}).limit(300),
-    sb.rpc("planet_state")]);
+    state.isTeacher?Promise.resolve({data:[]}):sb.from("usage_days").select("day,seconds").order("day",{ascending:true}).limit(800),
+    state.isTeacher?Promise.resolve({data:[]}):sb.from("nur_log").select("kind,ref,amount,created_at").order("created_at",{ascending:false}).limit(300),
+    state.isTeacher?Promise.resolve({data:null}):sb.rpc("planet_state")]);
   if(state.sub!=="nur") return;
   const P=ps.data||state.planet||{grow:0,path:null,today:0};
   if(ps.data){ state.planet=P; state.todaySec=P.today||0; }
