@@ -230,6 +230,14 @@ textarea{min-height:100px;resize:vertical}
 .nurbar:active{transform:translateY(4px);box-shadow:0 1px 0 #a8310f}
 .nurhero{text-align:center;padding:26px 18px;border-radius:22px;background:linear-gradient(135deg,#2a1608,#15272e);border:1.5px solid #5a3414;margin-top:10px}
 .nbig{font-size:54px;font-weight:800;color:#ffb347;line-height:1.1}
+
+.trow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.trow:last-child{border-bottom:0}
+.trow .tn{width:32px;text-align:right;font-weight:800;color:var(--muted);flex:none}
+.bub{flex:1;max-width:58px;aspect-ratio:1;min-height:0;height:auto;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);font-weight:800;font-size:16px;cursor:pointer;padding:0}
+.bub.on,.bub.ok{background:#22c55e;border-color:#22c55e;color:#04210f}
+.bub.bad{background:var(--danger);border-color:var(--danger);color:#2a0a05}
+.ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdfpg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -1260,13 +1268,18 @@ document.addEventListener("keydown",(e)=>{ if(!$("pg")||!rd.doc)return; if(e.key
 async function renderTests(){
   const c=state.ctx, v=$("view");
   if(c.view==="new") return renderSetForm();
+  if(c.view==="pdfnew") return renderPdfForm();
+  if(c.view==="pdf") return renderPdfTest();
+  if(c.grade&&!c.cat) c.cat="topic";
+  if(!c.cat) return renderTestsRoot();
+  if(c.cat!=="topic") return renderCatList(c.cat);
   /* 1-qadam: sinf papkalari (6–11) */
   if(!c.grade){
-    let qa=sb.from("question_sets").select("grade,kind");
+    let qa=sb.from("question_sets").select("grade,kind,category");
     if(!state.isTeacher) qa=qa.neq("kind","placement");
     const {data:all}=await qa;
-    const cnt=g=>(all||[]).filter(x=>x.grade===g).length;
-    let h=`<h1>RING testlar</h1><p class="muted" style="margin-top:4px">Sinovlar: aralash mavzulardan, darsdagi testlardan qiyinroq. Sinfni tanlang.</p>`;
+    const cnt=g=>(all||[]).filter(x=>x.grade===g&&(x.category||"topic")==="topic").length;
+    let h=head("Mavzulashtirilgan testlar")+`<p class="muted" style="margin-top:4px">Sinovlar: aralash mavzulardan, darsdagi testlardan qiyinroq. Sinfni tanlang.</p>`;
     if(state.isTeacher) h+=`<button class="btn" id="newSet" type="button" style="margin-top:12px">+ RING test yuklash (PDF)</button><div id="plWarn"></div>`;
     h+=`<div class="list">`+GR.map(g=>`<button class="tile" data-g="${g}" type="button"><span class="ic">${g}</span><span class="grow"><b>${g}-sinf</b><small>${cnt(g)} ta test</small></span></button>`).join("")+`</div>`;
     h+=`<h2 style="margin-top:28px">Natijalar doskasi</h2>`;
@@ -1280,6 +1293,7 @@ async function renderTests(){
     v.innerHTML=h;
     v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("tests",null,{grade:+b.dataset.g}));
     const ns=$("newSet"); if(ns) ns.onclick=()=>go("tests",null,{view:"new",grade:state.me?state.me.grade:6});
+    $("bk").onclick=()=>go("tests");
     if(state.isTeacher) sb.from("question_sets").select("id",{count:"exact",head:true}).eq("kind","placement").then(({count})=>{
       const w=$("plWarn"); if(w&&!count) w.innerHTML=`<div class="fb bad" style="margin-top:12px"><b>🧭 Daraja aniqlash testi hali yuklanmagan</b><div class="muted" style="margin-top:4px">Shuning uchun oʻquvchilarga chiqmayapti. «RING test yuklash» ni bosing, 15 ta savolni joylang va «Bu daraja aniqlash testi» belgisini qoʻying.</div></div>`;
     });
@@ -1287,14 +1301,14 @@ async function renderTests(){
   }
   /* 2-qadam: tanlangan sinf ichidagi RING testlar */
   const grade=c.grade;
-  let qy=sb.from("question_sets").select("*").eq("grade",grade).order("created_at",{ascending:false});
+  let qy=sb.from("question_sets").select("*").eq("grade",grade).eq("category","topic").order("created_at",{ascending:false});
   if(!state.isTeacher) qy=qy.neq("kind","placement");
   const {data,error}=await qy;
   let h=head(`${grade}-sinf · RING testlar`);
   if(state.isTeacher) h+=`<button class="btn" id="newSet" type="button">+ ${grade}-sinfga RING test yuklash</button>`;
   h+=`<div id="sets"></div>`;
   v.innerHTML=h;
-  $("bk").onclick=()=>go("tests");
+  $("bk").onclick=()=>go("tests",null,{cat:"topic"});
   const ns=$("newSet"); if(ns) ns.onclick=()=>go("tests",null,{view:"new",grade});
   const box=$("sets");
   if(error){msgErr(box,error);return}
@@ -1304,13 +1318,170 @@ async function renderTests(){
     <small>${s.qcount} ta savol${s.per_try>0?`, har safar ${s.per_try} tasi`:""}${s.time_limit>0?` · ⏱ ${s.time_limit} daqiqa`:""}</small></span>
     <button class="btn small" data-s="${s.id}" type="button">Boshlash</button>
     ${state.isTeacher?`<button class="btn danger small" data-x="${s.id}" type="button">Oʻchirish</button>`:""}</div>`).join("");
-  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startTest(sets.find(x=>String(x.id)===b.dataset.s)));
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSet(sets.find(x=>String(x.id)===b.dataset.s)));
   box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
     const s=sets.find(x=>String(x.id)===b.dataset.x);
     if(!confirm(`“${s.title}” va uning barcha savollarini oʻchirasizmi?`))return;
+    if(s.pdf_path) await sb.storage.from("library").remove([s.pdf_path]);
     const {error}=await sb.from("question_sets").delete().eq("id",s.id);
     toast(error?"Oʻchmadi":"Oʻchirildi"); go("tests",null,{grade});
   });
+}
+
+
+function openSet(s){
+  if(s.pdf_path){ state.pdfSet=s; go("tests",null,{view:"pdf",cat:s.category||"topic",grade:s.grade}); }
+  else startTest(s);
+}
+function setTile(s){
+  return `<div class="tile" style="cursor:default"><span class="ic">${s.pdf_path?"📄":"💍"}</span><span class="grow"><b>${esc(s.title)}</b>
+    <small>${s.qcount} ta savol${s.time_limit>0?` · ⏱ ${s.time_limit} daqiqa`:""}</small></span>
+    <button class="btn small" data-s="${s.id}" type="button">Boshlash</button>
+    ${state.isTeacher?`<button class="btn danger small" data-x="${s.id}" type="button">Oʻchirish</button>`:""}</div>`;
+}
+async function renderTestsRoot(){
+  const v=$("view");
+  let qa=sb.from("question_sets").select("category,kind");
+  if(!state.isTeacher) qa=qa.neq("kind","placement");
+  const {data:all}=await qa;
+  const cnt=k=>(all||[]).filter(x=>(x.category||"topic")===k).length;
+  const cats=[["topic","📚","Mavzulashtirilgan testlar","Sinf va mavzular boʻyicha"],["dtm","🎯","DTM testlar","DTM uslubidagi variantlar"],["milliy","🏅","Milliy sertifikat testlar","Sertifikat imtihoni uslubida"]];
+  let h=`<h1>Testlar</h1>`;
+  if(state.isTeacher) h+=`<button class="btn" id="newPdf" type="button" style="margin-top:12px">+ PDF test yuklash (titul bilan)</button>`;
+  h+=cats.map(([k,ic,t,s])=>`<button class="tile" data-c="${k}" type="button"><span class="ic">${ic}</span><span class="grow"><b>${t}</b><small>${s} · ${cnt(k)} ta</small></span></button>`).join("");
+  h+=`<h2 style="margin-top:28px">Natijalar doskasi</h2>`;
+  if(!state.board.length) h+=`<div class="empty">Hozircha natija yoʻq.</div>`;
+  else h+=`<div class="list">`+state.board.slice(0,50).map((r,i)=>{
+    const mine=state.me&&r.full_name===state.me.full_name&&Number(r.points)===Number(state.me.points);
+    return `<div class="li ${mine?"me":""}"><div class="n">${i+1}</div><div class="grow"><b>${esc(r.full_name)}</b></div><div class="p">${num(r.points)}</div></div>`}).join("")+`</div>`;
+  v.innerHTML=h;
+  v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>go("tests",null,{cat:b.dataset.c}));
+  const np=$("newPdf"); if(np) np.onclick=()=>go("tests",null,{view:"pdfnew",cat:"dtm"});
+}
+async function renderCatList(cat){
+  const v=$("view"), T={dtm:"DTM testlar",milliy:"Milliy sertifikat testlar"}[cat]||"Testlar";
+  v.innerHTML=head(T)+(state.isTeacher?`<button class="btn" id="newPdf" type="button">+ PDF test yuklash (titul bilan)</button>`:"")+`<div id="sets">${SPIN}</div>`;
+  $("bk").onclick=()=>go("tests");
+  const np=$("newPdf"); if(np) np.onclick=()=>go("tests",null,{view:"pdfnew",cat});
+  const {data,error}=await sb.from("question_sets").select("*").eq("category",cat).order("created_at",{ascending:false});
+  const box=$("sets"); if(!box) return;
+  if(error){msgErr(box,error);return}
+  const sets=data||[];
+  if(!sets.length){box.innerHTML=`<div class="empty">Hali test yoʻq.</div>`;return}
+  box.innerHTML=sets.map(setTile).join("");
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSet(sets.find(x=>String(x.id)===b.dataset.s)));
+  box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
+    const s=sets.find(x=>String(x.id)===b.dataset.x);
+    if(!confirm(`“${s.title}” ni oʻchirasizmi?`))return;
+    if(s.pdf_path) await sb.storage.from("library").remove([s.pdf_path]);
+    const {error}=await sb.from("question_sets").delete().eq("id",s.id);
+    toast(error?"Oʻchmadi":"Oʻchirildi"); go("tests",null,{cat});
+  });
+}
+function cleanKey(t){
+  return String(t||"").toUpperCase().replace(/А/g,"A").replace(/В/g,"B").replace(/С/g,"C").replace(/Д/g,"D").replace(/[^A-D]/g,"");
+}
+function renderPdfForm(){
+  const v=$("view"), c=state.ctx, cat0=c.cat||"dtm";
+  v.innerHTML=head("PDF test yuklash")+`<div class="card">
+    <label style="margin-top:0" for="pft">Test nomi</label><input id="pft" placeholder="Masalan: DTM · 1-variant">
+    <label for="pfc">Boʻlim</label><select id="pfc"><option value="topic">Mavzulashtirilgan</option><option value="dtm">DTM</option><option value="milliy">Milliy sertifikat</option></select>
+    <div id="pfgw"><label for="pfg">Sinf</label><select id="pfg">${gradeOpts(state.me?state.me.grade:6)}</select></div>
+    <label for="pff">PDF fayl</label><input id="pff" type="file" accept="application/pdf">
+    <label for="pfk">Javoblar kaliti (masalan: ABCDDCBA...)</label><textarea id="pfk" placeholder="ABCDDCBACD..." autocapitalize="characters"></textarea>
+    <p class="hint" id="pfn">0 ta javob</p>
+    <div class="err" id="pferr"></div>
+    <button class="btn" id="pfgo" type="button" style="margin-top:6px">Saqlash</button></div>`;
+  $("pfc").value=cat0;
+  const sync=()=>{ $("pfgw").classList.toggle("hidden",$("pfc").value!=="topic"); $("pfn").textContent=cleanKey($("pfk").value).length+" ta javob"; };
+  $("pfc").onchange=sync; $("pfk").oninput=sync; sync();
+  $("bk").onclick=()=>go("tests",null,cat0==="topic"?{cat:"topic"}:{cat:cat0});
+  $("pfgo").onclick=async()=>{
+    const err=$("pferr"); err.textContent="";
+    const title=$("pft").value.trim(), cat=$("pfc").value, f=$("pff").files[0], key=cleanKey($("pfk").value);
+    if(!title){err.textContent="Test nomini yozing.";return}
+    if(!f){err.textContent="PDF faylni tanlang.";return}
+    if(key.length<1){err.textContent="Javoblar kalitini yozing (A, B, C, D harflari).";return}
+    const btn=$("pfgo"); btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+    const path=`tests/${Date.now()}-${Math.random().toString(36).slice(2,7)}.pdf`;
+    try{
+      const up=await sb.storage.from("library").upload(path,f,{contentType:"application/pdf"});
+      if(up.error) throw up.error;
+      const grade=cat==="topic"?+$("pfg").value:11;
+      const {data:set,error}=await sb.from("question_sets").insert({title,grade,per_try:0,qcount:key.length,kind:"topic",time_limit:0,category:cat,pdf_path:path}).select().single();
+      if(error){ await sb.storage.from("library").remove([path]); throw error }
+      const {error:e2}=await sb.from("pdf_keys").insert({set_id:set.id,answers:key});
+      if(e2){ await sb.from("question_sets").delete().eq("id",set.id); await sb.storage.from("library").remove([path]); throw e2 }
+      toast(`Saqlandi: ${key.length} ta savol`);
+      go("tests",null,cat==="topic"?{cat:"topic",grade}:{cat});
+    }catch(e){ err.textContent="Saqlanmadi: "+(e&&e.message||e); btn.disabled=false; btn.textContent="Saqlash"; }
+  };
+}
+async function renderPdfTest(){
+  const s=state.pdfSet, v=$("view");
+  if(!s){ go("tests"); return }
+  state.learning=true;
+  const n=s.qcount, ans=Array(n).fill(""), L4=["A","B","C","D"];
+  const back=()=>go("tests",null,s.category==="topic"?{cat:"topic",grade:s.grade}:{cat:s.category});
+  v.innerHTML=head(s.title)+`<div id="pdfPages"><p class="muted" style="padding:40px 0;text-align:center"><span class="spin"></span></p></div>
+    <h3 style="margin-top:22px">Javoblar varaqasi</h3><div class="card" id="titul"></div>
+    <div class="err" id="pterr"></div><button class="btn" id="ptGo" type="button" style="margin-top:14px">Tekshirish</button>`;
+  $("bk").onclick=back;
+  $("titul").innerHTML=ans.map((_,i)=>`<div class="trow" data-i="${i}"><span class="tn">${i+1}</span>${L4.map(l=>`<button type="button" class="bub" data-l="${l}">${l}</button>`).join("")}</div>`).join("");
+  $("titul").onclick=e=>{
+    const b=e.target.closest(".bub"); if(!b) return;
+    const row=b.parentNode, i=+row.dataset.i, l=b.dataset.l;
+    ans[i]=ans[i]===l?"":l;
+    row.querySelectorAll(".bub").forEach(x=>x.classList.toggle("on",x.dataset.l===ans[i]));
+  };
+  (async()=>{
+    const box=$("pdfPages");
+    try{
+      await loadPdfJs();
+      const {data,error}=await sb.storage.from("library").download(s.pdf_path);
+      if(error) throw error;
+      const doc=await pdfjsLib.getDocument({data:await data.arrayBuffer()}).promise;
+      if(box!==$("pdfPages")) return;
+      box.innerHTML="";
+      const w=box.clientWidth||360, dpr=Math.min(window.devicePixelRatio||1,2.5);
+      for(let p=1;p<=doc.numPages;p++){
+        const page=await doc.getPage(p), v1=page.getViewport({scale:1}), vp=page.getViewport({scale:w*dpr/v1.width});
+        if(box!==$("pdfPages")){ doc.destroy(); return }
+        const cv=document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height; cv.className="pdfpg";
+        cv.oncontextmenu=e=>e.preventDefault(); box.appendChild(cv);
+        const cx=cv.getContext("2d");
+        await page.render({canvasContext:cx,viewport:vp}).promise;
+        drawMark(cx,vp.width,vp.height);
+      }
+    }catch(e){ if(box===$("pdfPages")) box.innerHTML=`<div class="empty">PDF ochilmadi.<br><small>${esc(e&&e.message||e)}</small></div>`; }
+  })();
+  $("ptGo").onclick=()=>{
+    const left=ans.filter(x=>!x).length;
+    const ov=document.createElement("div"); ov.className="ov";
+    ov.innerHTML=`<div class="card" style="max-width:360px;width:100%;text-align:center"><p style="font-size:19px;font-weight:800;margin:0">Barcha javoblarni belgiladingizmi?</p>${left?`<p class="muted" style="margin:8px 0 0">${left} ta savol belgilanmagan.</p>`:""}<div class="two"><button class="btn ghost" id="ovNo" type="button">Yoʻq</button><button class="btn" id="ovYes" type="button">Ha</button></div></div>`;
+    document.body.appendChild(ov);
+    $("ovNo").onclick=()=>ov.remove();
+    $("ovYes").onclick=async()=>{
+      ov.remove();
+      const btn=$("ptGo"); btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+      const {data:r,error}=await sb.rpc("pdf_test_check",{p_set:s.id,p_answers:ans.map(x=>x||"-").join("")});
+      if(error||!r){ toast("Tekshirib boʻlmadi: "+(error&&error.message||"")); btn.disabled=false; btn.textContent="Tekshirish"; return }
+      drawPdfResult(s,ans,r); nurSync();
+    };
+  };
+}
+function drawPdfResult(s,ans,r){
+  const v=$("view"), pc=r.total?Math.round(r.correct/r.total*100):0, L4=["A","B","C","D"];
+  const rows=Array.from({length:r.total},(_,i)=>{
+    const right=r.key[i], mine=ans[i];
+    return `<div class="trow"><span class="tn">${i+1}</span>${L4.map(l=>`<span class="bub ${l===right?"ok":(l===mine?"bad":"")}" style="display:grid;place-items:center">${l}</span>`).join("")}</div>`;
+  }).join("");
+  v.innerHTML=head("Natija")+`<div class="card" style="text-align:center"><p class="muted" style="margin:0">${r.attempt_no}-urinish</p><div class="big">${r.correct} / ${r.total}</div><p class="muted" style="margin-top:6px">${pc}% toʻgʻri</p></div>
+    <div class="two"><button class="btn" id="again" type="button">Qayta ishlash</button><button class="btn ghost" id="toList" type="button">Testlarga</button></div>
+    <h3 style="margin-top:24px">Toʻgʻri javoblar (yashil), xatolaringiz (qizil)</h3><div class="card">${rows}</div>`;
+  const back=()=>go("tests",null,s.category==="topic"?{cat:"topic",grade:s.grade}:{cat:s.category});
+  $("bk").onclick=$("toList").onclick=back;
+  $("again").onclick=()=>go("tests",null,{view:"pdf",cat:s.category||"topic",grade:s.grade});
 }
 
 /* ---------- ustoz: PDF dan test yaratish ---------- */
