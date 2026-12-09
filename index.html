@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
-<title>Nur biologiya</title>
+<title>Nur biologiya (yangi uslub)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
@@ -179,6 +179,78 @@ textarea{min-height:100px;resize:vertical}
 .rcpimg{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:var(--surface2);margin-top:10px;cursor:zoom-in}
 .rcpth{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--surface2);cursor:zoom-in;flex:none}
 .tabs2{overflow-x:auto}.tabs2 button{flex:1 0 auto;padding:0 12px;white-space:nowrap}
+
+/* ===== yangi Bosh sahifa uslubi ===== */
+.pcard{display:block;width:100%;text-align:left;color:var(--text);cursor:pointer;margin-top:14px;padding:18px;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(135deg,#0f2a26,#15272e 70%);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.pcard .prow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pcard .pl{color:var(--muted);font-size:15px}
+.pcard .pbig{font-size:38px;font-weight:800;line-height:1.1}
+.pcard .pst{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:15px;color:var(--muted)}
+.pcard .pst b{color:var(--text)}.pcard .pst .gold{color:var(--gold)}.pcard .pg{color:var(--gold);font-weight:700}
+.pcard .pbar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+.pcard .pbar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bigrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.bbtn{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:88px;padding:16px 64px 16px 16px;border:0;border-radius:20px;text-align:left;color:#fff;cursor:pointer;position:relative;min-width:0}
+.bbtn b{font-size:21px;line-height:1.15}
+.bbtn small{font-size:14px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbtn .bi{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.bbtn .bi svg{width:22px;height:22px;stroke:#0d1b21;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bbtn.b1{grid-column:1/-1;background:#1fa4ec;box-shadow:0 5px 0 #166fa3}
+.bbtn.b2{background:#4cb82f;box-shadow:0 5px 0 #33801f}
+.bbtn.b3{background:#7b86a8;box-shadow:0 5px 0 #545e7e}
+.bbtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stile{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);text-align:left;cursor:pointer;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25);font-weight:700;font-size:17px}
+.stile:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.stile .si{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.stile .si svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stile .cnt{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--danger);color:#fff;font-size:12px;font-style:normal;display:grid;place-items:center;padding:0 5px}
+.stile.c1 .si{color:#2aa8ee;background:rgba(42,168,238,.14)}
+.stile.c2 .si{color:#5cc24a;background:rgba(92,194,74,.14)}
+.stile.c3 .si{color:#b57bff;background:rgba(181,123,255,.14)}
+.stile.c4 .si{color:#f0bd52;background:rgba(240,189,82,.14)}
+.stile.c5 .si{color:#ef7b6c;background:rgba(239,123,108,.14)}
+.stile.c6 .si{color:#5cc2a4;background:rgba(92,194,164,.14)}
+@media(min-width:700px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+  .nav{top:0;bottom:auto;border-top:0;border-bottom:1.5px solid var(--line);padding:6px 24px;justify-content:flex-start;gap:6px}
+  .nav button{flex:none;flex-direction:row;gap:8px;font-size:16px;padding:0 20px;min-height:48px}
+  .nav button.on{background:rgba(92,194,164,.14)}
+  .wrap{padding-top:84px;padding-bottom:40px}
+  #view.wideh{max-width:1040px}
+  #view.wideh .bigrow{grid-template-columns:repeat(3,1fr)}
+  #view.wideh .bbtn.b1{grid-column:auto}
+  .toast{bottom:30px}
+}
+
+/* ===== Nur ===== */
+.pcard .pstage{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.pcard .pstage b{color:var(--text)}
+.nurbar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;padding:16px 18px;border:0;border-radius:18px;background:linear-gradient(90deg,#f0431c,#f39a1c);color:#fff;font-weight:600;font-size:17px;box-shadow:0 5px 0 #a8310f;cursor:pointer}
+.nurbar:active{transform:translateY(4px);box-shadow:0 1px 0 #a8310f}
+.nurhero{text-align:center;padding:26px 18px;border-radius:22px;background:linear-gradient(135deg,#2a1608,#15272e);border:1.5px solid #5a3414;margin-top:10px}
+.nbig{font-size:54px;font-weight:800;color:#ffb347;line-height:1.1}
+
+.trow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.trow:last-child{border-bottom:0}
+.trow .tn{width:32px;text-align:right;font-weight:800;color:var(--muted);flex:none}
+.bub{flex:1;max-width:58px;aspect-ratio:1;min-height:0;height:auto;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);font-weight:800;font-size:16px;cursor:pointer;padding:0}
+.bub.on,.bub.ok{background:#22c55e;border-color:#22c55e;color:#04210f}
+.bub.bad{background:var(--danger);border-color:var(--danger);color:#2a0a05}
+.pdfpg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px;background:#fff}
+
+.fhead{display:flex;align-items:center;justify-content:space-around;gap:10px;margin-top:8px}
+.fring{position:relative;width:150px;height:150px;flex:none}.fring svg{position:absolute;inset:0}
+.fring .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fpl{width:150px;height:150px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:76px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fst{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px}.fst b{display:block;font-size:24px}.fst small{color:var(--muted)}
+.wk{display:flex;justify-content:space-between;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 6px;margin-top:10px}
+.wk .wd{text-align:center;flex:1}.wk .wc{width:40px;height:40px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:800;border:2.5px solid transparent}
+.wk .wc.act{background:var(--accent);color:var(--accent-ink)}.wk .wc.td{border-color:var(--gold)}.wk small{display:block;color:var(--muted);font-size:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.cal .ch{text-align:center;color:var(--muted);font-size:12px}
+.cd{min-height:60px;border-radius:12px;background:var(--surface2);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;gap:1px;padding:2px}
+.cd.z{background:transparent}.cd.act{border-color:var(--accent);background:#10312b}.cd.td{outline:2px solid var(--gold)}.cd.fu{opacity:.35}
+.cd .dn{font-weight:800}.cd small{font-size:10px;color:var(--muted)}.cd i{font-style:normal;font-size:15px;line-height:1}
 </style>
 </head>
 <body>
@@ -487,10 +559,90 @@ async function logout(){
   $("pass").value="";
 }
 
+
+
+function showTour(mode){
+  const S=[["🎨","Yangi menyu","Bosh sahifa yangilandi: bugungi reja, Nur va katta tugmalar bir joyda. Telefonda ham, planshetda ham qulay."],
+    ["📚","Darslar","Har sinfning darslari. Har dars: oldin matnni oʻqiysiz, keyin test yechasiz. “Davom etish” tugmasi qaysi darsda toʻxtagan boʻlsangiz, oʻsha joydan ochadi."],
+    ["📝","Testlar","Uch boʻlim: Mavzulashtirilgan, DTM va Milliy sertifikat. PDF test ochiladi, javoblarni pastdagi titulga belgilaysiz va natijani koʻrasiz."],
+    ["☄️","Nur","Kuniga 15 daqiqa dars — 1 Nur. Darsdan keyingi testda 13 tadan koʻp toʻgʻri — 2 Nur. Testlarda 1-urinishda 25 tadan koʻp toʻgʻri — 3 Nur."],
+    ["🪐","Faollik va sayyora","Nur sahifasida necha Nur yigʻganingiz, necha daqiqa oʻqiganingiz, kalendar va sayyorangiz darajasi koʻrinadi."],
+    ["🖼","Mashqlar","Rasmli, solishtirish, qismini topish mashqlari. Har bir mashq turi 5 Nur turadi."],
+    ["🏆","Reyting va obuna","Natijalar doskasida oʻrningizni koʻring. 1 kun bepul sinov, keyin oylik obuna."]];
+  let i=0;
+  const el=document.createElement("div"); el.className="ov"; document.body.appendChild(el);
+  const done=()=>{ try{localStorage.setItem("nb_tour","1");localStorage.setItem("nb_tour2","1")}catch(e){} el.remove(); };
+  const draw=()=>{
+    const [ic,t,d]=S[i], last=i===S.length-1, guest=mode==="guest";
+    let btns;
+    if(!last) btns=`<button class="btn" id="tN" type="button">Keyingi</button><button class="btn ghost" id="tS" type="button" style="margin-top:8px">Oʻtkazib yuborish</button>`;
+    else if(guest) btns=`<button class="btn" id="tG" type="button">Mehmon sifatida koʻrish</button><button class="btn ghost" id="tR" type="button" style="margin-top:8px">Roʻyxatdan oʻtish</button>`;
+    else btns=`<button class="btn" id="tD" type="button">Boshlash</button>`;
+    el.innerHTML=`<div class="ovbox"><div style="font-size:54px" aria-hidden="true">${ic}</div><h2 style="margin-top:8px">${t}</h2><p class="muted" style="margin-top:10px">${d}</p>
+      <div style="display:flex;justify-content:center;gap:6px;margin:16px 0">${S.map((_,k)=>`<i style="width:8px;height:8px;border-radius:50%;background:${k===i?"var(--accent)":"var(--line)"}"></i>`).join("")}</div>${btns}</div>`;
+    const n=$("tN"); if(n) n.onclick=()=>{ i++; draw(); };
+    const s=$("tS"); if(s) s.onclick=()=>{ done(); if(guest) showGuest(); };
+    const g=$("tG"); if(g) g.onclick=()=>{ done(); showGuest(); };
+    const r=$("tR"); if(r) r.onclick=done;
+    const d2=$("tD"); if(d2) d2.onclick=done;
+  };
+  draw();
+}
+function maybeTour(){
+  if(state.isTeacher) return false;
+  try{ if(localStorage.getItem("nb_tour2")) return false }catch(e){}
+  showTour("member"); return true;
+}
+function showGuest(grade){
+  $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); $("nav").classList.add("hidden");
+  let used=[]; try{ used=JSON.parse(localStorage.getItem("nb_guest_l")||"[]") }catch(e){}
+  const left=Math.max(0,2-used.length); grade=grade||6;
+  const list=CAT[grade]||[], v=$("view");
+  let h=`<h1>Mehmon rejimi</h1><div class="card"><p>Roʻyxatdan oʻtmasdan <b>2 ta darsni</b> bepul koʻring.</p><p class="muted" style="margin-top:6px">Qolgan bepul darslar: <b>${left}</b></p></div>`+gradeChips(grade);
+  h+=list.length?`<div class="list">`+list.map(l=>{
+    const u=used.includes(l.id);
+    return `<button class="tile" type="button" data-l="${l.id}" style="${u||left>0?"":"opacity:.55"}"><span class="ic">${l.sticker}</span><span class="grow"><b>${l.no}-dars · ${esc(l.title)}</b><small>${esc(l.topics)}</small><small style="display:block;margin-top:2px;color:var(--accent)">${u?"▶ Davom etish":left>0?"▶ Boshlash":"🔒 Roʻyxatdan oʻting"}</small></span></button>`;
+  }).join("")+`</div>`:`<div class="empty">${grade}-sinf darslari tez orada qoʻshiladi.</div>`;
+  h+=`<button class="btn" id="gReg" type="button" style="margin-top:18px">Roʻyxatdan oʻtish</button><button class="btn ghost" id="gLog" type="button" style="margin-top:10px">Kirish (hisobim bor)</button>`;
+  v.innerHTML=h;
+  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>showGuest(+b.dataset.g));
+  v.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.l;
+    if(!used.includes(id)&&left<=0){ toast("Bepul 2 ta dars tugadi. Roʻyxatdan oʻting 🙂"); return guestAuth("reg"); }
+    location.href="dars-"+id.split("-")[0]+".html?guest=1#"+id;
+  });
+  $("gReg").onclick=()=>guestAuth("reg"); $("gLog").onclick=()=>guestAuth("log");
+}
+function guestAuth(m){
+  $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode(m);
+  try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+}
+async function maybeInfo2(){
+  if(state.isTeacher||!state.me) return;
+  try{ if(localStorage.getItem("nb_info2")) return }catch(e){}
+  const {data}=await sb.from("attempts").select("grade,lesson").eq("passed",true);
+  const n=new Set((data||[]).map(x=>x.grade+"-"+x.lesson)).size;
+  if(n<2) return;
+  try{localStorage.setItem("nb_info2","1")}catch(e){}
+  const el=document.createElement("div"); el.className="ov";
+  el.innerHTML=`<div class="ovbox"><div style="font-size:44px" aria-hidden="true">🎉</div><h2 style="margin-top:8px">2 ta darsni oʻtdingiz!</h2>
+    <p style="margin-top:10px"><b>Obuna:</b> sinov muddati tugagach darslar obuna bilan ochiq turadi. Obuna holatingiz Bosh sahifada koʻrinadi.</p>
+    <p style="margin-top:10px"><b>Nur ☄️:</b> dars va test ishlab Nur toʻplaysiz, uni Mashqlar boʻlimida ishlatasiz (har mashq turi 5 Nur).</p>
+    <button class="btn" id="i2h" type="button" style="margin-top:14px">Bosh sahifaga</button>
+    <button class="btn ghost" id="i2c" type="button" style="margin-top:8px">Davom etish</button></div>`;
+  document.body.appendChild(el);
+  $("i2c").onclick=()=>el.remove();
+  $("i2h").onclick=()=>{ el.remove(); go("home"); };
+}
+
 /* ---------- yuklash ---------- */
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){ $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode("reg"); return }
+  if(!session){ $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode("reg");
+    if(location.hash==="#mehmon"){ showGuest(); return }
+    if(location.hash==="#royxat"){ try{history.replaceState(null,"",location.pathname)}catch(e){} toast("Bepul 2 ta dars tugadi. Roʻyxatdan oʻting 🙂"); return }
+    try{ if(!localStorage.getItem("nb_tour")) showTour("guest") }catch(e){}
+    return }
   state.user=session.user;
   const [m,t]=await Promise.all([
     sb.from("students").select("*").eq("id",state.user.id).maybeSingle(),
@@ -501,14 +653,15 @@ async function boot(){
     toast("Profil topilmadi. Qaytadan kiring.");
     await logout(); return;
   }
-  $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); $("nav").classList.remove("hidden");
   if(!state.isTeacher && showLocked()) return;
   buildNav(); startUsage(); startSubTimer();
-  if(justReg){ justReg=false; showWelcomeTrial(); }
+  if(justReg){ justReg=false; window.__nbNew=true; showWelcomeTrial(); }
   if(await maybePlacement()) return;
   const hm=/^#darslar(\d+)/.exec(location.hash);
   if(hm){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} await go("lessons",null,{grade:+hm[1]}); }
-  else await go("home");
+  else await go(window.__nbNew&&!state.isTeacher?"lessons":"home");
+  const fresh=window.__nbNew; window.__nbNew=false; if(!fresh && maybeTour()) return; maybeInfo2();
 }
 
 function showLocked(){
@@ -554,12 +707,13 @@ function buildNav(){
 }
 async function go(tab,sub=null,ctx={}){
   $("nav").classList.remove("hidden");
-  state.tab=tab; state.sub=sub; state.ctx=ctx||{};
+  state.tab=tab; state.sub=sub; state.ctx=ctx||{}; $("view").classList.toggle("wideh",tab==="home"&&!sub);
   state.learning=(tab==="library"&&state.ctx.view==="read");
   $("nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===tab && sub!=="teacher"));
   $("view").innerHTML=SPIN;
   window.scrollTo(0,0);
   try{ await loadCommon(); }catch(e){}
+  if(tab==="home") await nurSync(); else if(tab==="tests") nurSync();
   if(!state.isTeacher && showLocked()) return;
   render();
 }
@@ -570,6 +724,7 @@ function render(){
   if(state.tab==="home"&&state.sub==="pay") return renderPay(false);
   if(state.tab==="home"&&state.sub==="planet") return renderPlanet();
   if(state.tab==="home"&&state.sub==="news") return renderNews();
+  if(state.tab==="home"&&state.sub==="nur") return renderNur();
   const T={home:renderHome,
     lessons:renderLessons,
     tests:renderTests, library:renderLibrary, images:renderImages,
@@ -745,7 +900,7 @@ function startUsage(){
     let crossed=false;
     if(state.planet){ state.planet.today=data; if(prev<DAY_NORM&&data>=DAY_NORM){ crossed=true; state.planet.grow+=1; state.planet.miss=0; } }
     updateRing();
-    if(crossed){ toast("Bugungi reja bajarildi! Sayyorang oʻsdi 🌱"); if(state.sub==="planet") renderPlanet(); }
+    if(crossed){ setTimeout(nurSync,2500); toast("Bugungi reja bajarildi! Sayyorang oʻsdi 🌱"); if(state.sub==="planet") renderPlanet(); }
   },30000);
 }
 function ringHtml(){
@@ -872,6 +1027,109 @@ function greeting(first){
   return {head:m[0].replace("{n}",first),sub:m[1].replace("{n}",first),big:false};
 }
 
+function homeBlocks(){
+  const me=state.me, P=state.planet||{}, sec=state.todaySec||0;
+  const pc=Math.min(100,Math.round(sec/DAY_NORM*100)), mins=Math.floor(sec/60), norm=Math.round(DAY_NORM/60);
+  const ic=(k)=>`<svg viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+  let h="";
+  if(state.isTeacher){
+    h+=`<div class="pcard" style="cursor:default"><div class="pl">Reytingdagi faol oʻquvchi</div><div class="pbig">${state.board.length}</div></div>
+      <button class="nurbar" id="nurBtn" type="button"><span>☄️ <b>Nur va faollik sahifasi</b></span><span>Koʻrib chiqish ›</span></button>`;
+  }else{
+    const SL=stageList(P.path), ix=stageIdx(P.grow||0), st=SL[ix];
+    h+=`<button class="pcard" id="pcardBtn" type="button" aria-label="Mening sayyoram"><div class="prow"><div><div class="pl">Bugungi reja · ${mins}/${norm} daqiqa</div><div class="pbig">${pc}%</div></div>
+      <div class="pst"><span class="pg">⚡ ${P.grow||0} kun faol</span><span><b class="gold">${num(me.points)}</b> ball</span><span><b>${rankOf()}</b>-oʻrin · ${state.board.length} oʻquvchi</span></div></div>
+      <div class="pbar"><i style="width:${pc}%"></i></div>
+      <div class="pstage">${st.e} <b>${esc(st.name)}</b> · ${ix+1}/${SL.length}-bosqich</div></button>
+      <button class="nurbar" id="nurBtn" type="button"><span>☄️ <b>${num(state.nur||0)} Nur</b></span><span>Qanday yigʻiladi ›</span></button>`;
+  }
+  h+=subCard();
+  const n=nextLesson(), started=Object.keys(state.prog).length>0, un=unreadNews();
+  const b1=n?`<button class="bbtn b1" type="button" data-open="${n.id}"><b>${started?"Davom etish":"Boshlash"}</b><small>${n.g}-sinf · ${n.no}-dars · ${esc(n.title)}</small><span class="bi">${ic("lessons")}</span></button>`
+    :`<button class="bbtn b1" type="button" data-go="lessons"><b>Darslar</b><small>Hozirgi darslar oʻtildi</small><span class="bi">${ic("lessons")}</span></button>`;
+  h+=`<div class="bigrow">${b1}
+    <button class="bbtn b2" type="button" data-go="tests"><b>Testlar</b><small>Bilimingni sinab koʻr</small><span class="bi">${ic("tests")}</span></button>
+    <button class="bbtn b3" type="button" data-go="images"><b>Mashqlar</b><small>Rasmli mashqlar</small><span class="bi">${ic("images")}</span></button></div>`;
+  const T=[["lessons","Darslar","c1"],["tests","Testlar","c2"],["images","Mashqlar","c3"],["library","Kutubxona","c4"],["rooms","Xonalar","c5"]];
+  h+=`<div class="sgrid">`+T.map(([k,l,c])=>`<button class="stile ${c}" type="button" data-go="${k}"><span class="si">${ic(k)}</span>${l}</button>`).join("")
+    +`<button class="stile c6" type="button" id="newsBtn2"><span class="si"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 004 0"/></svg></span>Yangiliklar${un?`<i class="cnt">${un}</i>`:""}</button></div>`;
+  h+=upcomingRow();
+  return h;
+}
+async function nurSync(){
+  if(!state.me||state.isTeacher) return;
+  try{
+    const {data}=await sb.rpc("nur_sync");
+    if(data){ state.nur=Number(data.balance||0); if(data.gained>0) setTimeout(()=>toast("+"+data.gained+" Nur ☄️ qoʻshildi!"),700); }
+  }catch(e){}
+}
+
+async function renderNur(){
+  const v=$("view"); v.innerHTML=head("Faollik")+SPIN; $("bk").onclick=()=>go("home");
+  await nurSync();
+  const [ud,nl,ps]=await Promise.all([
+    state.isTeacher?Promise.resolve({data:[]}):sb.from("usage_days").select("day,seconds").order("day",{ascending:true}).limit(800),
+    state.isTeacher?Promise.resolve({data:[]}):sb.from("nur_log").select("kind,ref,amount,created_at").order("created_at",{ascending:false}).limit(300),
+    state.isTeacher?Promise.resolve({data:null}):sb.rpc("planet_state")]);
+  if(state.sub!=="nur") return;
+  const P=ps.data||state.planet||{grow:0,path:null,today:0};
+  if(ps.data){ state.planet=P; state.todaySec=P.today||0; }
+  const pad=n=>String(n).padStart(2,"0");
+  const todayKey=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tashkent"});
+  const days={}; (ud.data||[]).forEach(r=>{days[String(r.day).slice(0,10)]=Number(r.seconds||0)});
+  days[todayKey]=Math.max(days[todayKey]||0,state.todaySec||0);
+  const log=nl.data||[];
+  const earned=log.filter(r=>r.amount>0).reduce((a,r)=>a+r.amount,0);
+  const totalMin=Math.floor(Object.values(days).reduce((a,b)=>a+b,0)/60);
+  const activeDays=Object.values(days).filter(s=>s>=DAY_NORM).length;
+  const SL=stageList(P.path), cur=SL[stageIdx(P.grow)];
+  const stageAt={}; let cum=0;
+  Object.keys(days).sort().forEach(k=>{ if(days[k]>=DAY_NORM){ cum++; stageAt[k]=SL[stageIdx(cum)].e; } });
+  const sec=state.todaySec||0, pc=Math.min(1,sec/DAY_NORM), R=60, C=2*Math.PI*R, mins=Math.min(15,Math.floor(sec/60));
+  const KN={daily:"Kunlik 15 daqiqa",lesson:"Dars testi",test:"Testlar boʻlimi",spend:"Mashq (sarf)"};
+  const rows=log.slice(0,20).map(r=>`<div class="li"><div class="grow"><b>${esc(KN[r.kind]||r.kind)}</b><small>${dateUz(r.created_at)}</small></div><div class="p" style="color:${r.amount<0?"var(--danger)":"#ffb347"}">${r.amount>0?"+":""}${r.amount} ☄️</div></div>`).join("");
+  const WD=["Du","Se","Ch","Pa","Ju","Sh","Ya"], MN=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+  const [ty,tm,td]=todayKey.split("-").map(Number);
+  const tdate=new Date(Date.UTC(ty,tm-1,td)), mon=new Date(tdate.getTime()-((tdate.getUTCDay()+6)%7)*864e5);
+  const week=WD.map((w,i)=>{
+    const d=new Date(mon.getTime()+i*864e5), k=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`, s=days[k]||0;
+    return `<div class="wd"><div class="wc ${s>=DAY_NORM?"act":""} ${k===todayKey?"td":""}">${d.getUTCDate()}</div><small>${w}</small><small>${s?Math.floor(s/60)+" daq":"–"}</small></div>`;
+  }).join("");
+  let off=0;
+  const calHtml=()=>{
+    const d=new Date(Date.UTC(ty,tm-1+off,1)), y=d.getUTCFullYear(), m=d.getUTCMonth();
+    const first=(d.getUTCDay()+6)%7, dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    let c=WD.map(w=>`<div class="ch">${w}</div>`).join("");
+    for(let i=0;i<first;i++) c+=`<div class="cd z"></div>`;
+    for(let n=1;n<=dim;n++){
+      const k=`${y}-${pad(m+1)}-${pad(n)}`, s=days[k]||0, act=s>=DAY_NORM;
+      c+=`<div class="cd ${act?"act":""} ${k===todayKey?"td":""} ${k>todayKey?"fu":""}"><span class="dn">${n}</span>${s?`<small>${Math.floor(s/60)} daq</small>`:""}${act?`<i>${stageAt[k]||""}</i>`:""}</div>`;
+    }
+    return `<div class="row" style="margin-top:8px"><button class="btn ghost small" id="calP" type="button">‹</button><b>${MN[m]} ${y}</b><button class="btn ghost small" id="calN" type="button">›</button></div><div class="cal">${c}</div>`;
+  };
+  v.innerHTML=head("Faollik")
+    +`<div class="fhead"><div class="fring"><svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${pc>=1?"var(--gold)":"var(--accent)"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 75 75)"/></svg>
+      <div class="ct"><small class="muted">Bugungi reja</small><b style="font-size:28px">${mins}/15</b><span class="badge g">☄️ +1</span></div></div>
+      <div style="text-align:center"><div class="fpl" aria-hidden="true">${cur.e}</div><div style="margin-top:6px;font-weight:800;max-width:150px">${cur.name}</div></div></div>`
+    +`<button class="btn" id="fGo" type="button" style="margin-top:16px">Dars oʻqish ›</button>`
+    +`<div class="fgrid"><div class="fst"><b style="color:#ffb347">☄️ ${num(state.nur||0)}</b><small>Hozirgi Nur</small></div>
+      <div class="fst"><b>☄️ ${num(earned)}</b><small>Jami yutgan Nur</small></div>
+      <div class="fst"><b>⏱ ${num(totalMin)}</b><small>Jami daqiqa</small></div>
+      <div class="fst"><b>🔥 ${num(activeDays)}</b><small>Faol kunlar (15+ daqiqa)</small></div></div>`
+    +`<h3 style="margin-top:22px">Faolligingiz</h3><div class="wk">${week}</div>`
+    +`<h3 style="margin-top:22px">Kalendar</h3><div class="card" id="calBox">${calHtml()}</div>`
+    +`<p class="hint">Yashil katak: kuniga 15 daqiqa bajarilgan kun. Belgi — shu kungacha sayyorangiz yetgan bosqich.</p>`
+    +`<h3 style="margin-top:22px">Qanday yigʻiladi</h3>`
+    +`<div class="card"><div class="row"><b>Kuniga 15 daqiqa dars qilsangiz</b><b style="color:#ffb347">+1 ☄️</b></div></div>`
+    +`<div class="card"><div class="row"><b>Dars testida 13 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+2 ☄️</b></div><small class="muted">Har bir dars uchun 1 marta</small></div>`
+    +`<div class="card"><div class="row"><b>Testlar boʻlimida 25 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+3 ☄️</b></div><small class="muted">Birinchi urinishda, har bir test uchun 1 marta</small></div>`
+    +`<div class="card"><p class="muted">Yigʻgan Nur’ingizni Mashqlar boʻlimida ishlatasiz: har bir mashq turi 5 Nur turadi.</p></div>`
+    +`<h3 style="margin-top:22px">Nur tarixi</h3>`+(rows?`<div class="list">${rows}</div>`:`<div class="empty">Hozircha Nur yoʻq. Bugun 15 daqiqa dars qiling!</div>`);
+  $("bk").onclick=()=>go("home");
+  $("fGo").onclick=()=>go("lessons");
+  const bind=()=>{ $("calP").onclick=()=>{off--;$("calBox").innerHTML=calHtml();bind()}; $("calN").onclick=()=>{off++;$("calBox").innerHTML=calHtml();bind()}; };
+  bind();
+}
 function renderHome(){
   const me=state.me;
   const first=me?esc(me.full_name.split(" ")[0]):"Ustoz";
@@ -882,13 +1140,7 @@ function renderHome(){
   const gr=greeting(first);
   h+=`<div class="top"><div style="min-width:0"><h1 style="font-size:${gr.big?28:22}px;line-height:1.2">${gr.head}</h1>${gr.sub?`<p class="muted" style="margin-top:4px">${gr.sub}</p>`:""}</div>
     ${me&&!state.isTeacher?`<span class="badge g">${me.grade}-sinf</span>`:`<span class="badge g">Ustoz</span>`}</div>`;
-  if(me){
-    h+=`<div class="stats">
-      <div class="card stat pts"><b>${num(me.points)}</b><span>toʻplangan ball</span></div>
-      ${state.isTeacher?`<div class="card stat"><b>${state.board.length}</b><span>reytingdagi faol oʻquvchi</span></div>`:`<div class="card stat"><b>${rankOf()}</b><span>${state.board.length} oʻquvchi ichida</span></div>`}
-    </div>
-    ${subCard()}${contCard()}${upcomingRow()}`;
-  }
+  if(me){ h+=homeBlocks(); }
   if(state.isTeacher){
     h+=`<div class="card" style="margin-top:16px"><h3>Ustoz paneli</h3>
       <p class="muted" style="margin:6px 0 14px">Oʻquvchilar roʻyxati, guruhlar va yangiliklar.</p>
@@ -913,6 +1165,9 @@ function renderHome(){
   document.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>{ if(b.dataset.ho==="1") openLessonPage(b.dataset.hl); else toast("Avval oldingi darslarni oʻt 🔒") });
   const rb=$("ringBtn"); if(rb) rb.onclick=()=>go("home","planet");
   $("bellBtn").onclick=()=>go("home","news");
+  const pcb=$("pcardBtn"); if(pcb) pcb.onclick=()=>go("home","planet");
+  const nb2=$("newsBtn2"); if(nb2) nb2.onclick=()=>go("home","news");
+  const nbt=$("nurBtn"); if(nbt) nbt.onclick=()=>go("home","nur");
   bindUploads();
   const ib=$("instBtn"); if(ib) ib.onclick=async()=>{installEv.prompt();await installEv.userChoice;installEv=null;$("instCard").classList.add("hidden")};
   bindLogout();
@@ -1157,13 +1412,18 @@ document.addEventListener("keydown",(e)=>{ if(!$("pg")||!rd.doc)return; if(e.key
 async function renderTests(){
   const c=state.ctx, v=$("view");
   if(c.view==="new") return renderSetForm();
+  if(c.view==="pdfnew") return renderPdfForm();
+  if(c.view==="pdf") return renderPdfTest();
+  if(c.grade&&!c.cat) c.cat="topic";
+  if(!c.cat) return renderTestsRoot();
+  if(c.cat!=="topic") return renderCatList(c.cat);
   /* 1-qadam: sinf papkalari (6–11) */
   if(!c.grade){
-    let qa=sb.from("question_sets").select("grade,kind");
+    let qa=sb.from("question_sets").select("grade,kind,category");
     if(!state.isTeacher) qa=qa.neq("kind","placement");
     const {data:all}=await qa;
-    const cnt=g=>(all||[]).filter(x=>x.grade===g).length;
-    let h=`<h1>RING testlar</h1><p class="muted" style="margin-top:4px">Sinovlar: aralash mavzulardan, darsdagi testlardan qiyinroq. Sinfni tanlang.</p>`;
+    const cnt=g=>(all||[]).filter(x=>x.grade===g&&(x.category||"topic")==="topic").length;
+    let h=head("Mavzulashtirilgan testlar")+`<p class="muted" style="margin-top:4px">Sinovlar: aralash mavzulardan, darsdagi testlardan qiyinroq. Sinfni tanlang.</p>`;
     if(state.isTeacher) h+=`<button class="btn" id="newSet" type="button" style="margin-top:12px">+ RING test yuklash (PDF)</button><div id="plWarn"></div>`;
     h+=`<div class="list">`+GR.map(g=>`<button class="tile" data-g="${g}" type="button"><span class="ic">${g}</span><span class="grow"><b>${g}-sinf</b><small>${cnt(g)} ta test</small></span></button>`).join("")+`</div>`;
     h+=`<h2 style="margin-top:28px">Natijalar doskasi</h2>`;
@@ -1177,6 +1437,7 @@ async function renderTests(){
     v.innerHTML=h;
     v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("tests",null,{grade:+b.dataset.g}));
     const ns=$("newSet"); if(ns) ns.onclick=()=>go("tests",null,{view:"new",grade:state.me?state.me.grade:6});
+    $("bk").onclick=()=>go("tests");
     if(state.isTeacher) sb.from("question_sets").select("id",{count:"exact",head:true}).eq("kind","placement").then(({count})=>{
       const w=$("plWarn"); if(w&&!count) w.innerHTML=`<div class="fb bad" style="margin-top:12px"><b>🧭 Daraja aniqlash testi hali yuklanmagan</b><div class="muted" style="margin-top:4px">Shuning uchun oʻquvchilarga chiqmayapti. «RING test yuklash» ni bosing, 15 ta savolni joylang va «Bu daraja aniqlash testi» belgisini qoʻying.</div></div>`;
     });
@@ -1184,14 +1445,14 @@ async function renderTests(){
   }
   /* 2-qadam: tanlangan sinf ichidagi RING testlar */
   const grade=c.grade;
-  let qy=sb.from("question_sets").select("*").eq("grade",grade).order("created_at",{ascending:false});
+  let qy=sb.from("question_sets").select("*").eq("grade",grade).eq("category","topic").order("created_at",{ascending:false});
   if(!state.isTeacher) qy=qy.neq("kind","placement");
   const {data,error}=await qy;
   let h=head(`${grade}-sinf · RING testlar`);
   if(state.isTeacher) h+=`<button class="btn" id="newSet" type="button">+ ${grade}-sinfga RING test yuklash</button>`;
   h+=`<div id="sets"></div>`;
   v.innerHTML=h;
-  $("bk").onclick=()=>go("tests");
+  $("bk").onclick=()=>go("tests",null,{cat:"topic"});
   const ns=$("newSet"); if(ns) ns.onclick=()=>go("tests",null,{view:"new",grade});
   const box=$("sets");
   if(error){msgErr(box,error);return}
@@ -1201,13 +1462,170 @@ async function renderTests(){
     <small>${s.qcount} ta savol${s.per_try>0?`, har safar ${s.per_try} tasi`:""}${s.time_limit>0?` · ⏱ ${s.time_limit} daqiqa`:""}</small></span>
     <button class="btn small" data-s="${s.id}" type="button">Boshlash</button>
     ${state.isTeacher?`<button class="btn danger small" data-x="${s.id}" type="button">Oʻchirish</button>`:""}</div>`).join("");
-  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startTest(sets.find(x=>String(x.id)===b.dataset.s)));
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSet(sets.find(x=>String(x.id)===b.dataset.s)));
   box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
     const s=sets.find(x=>String(x.id)===b.dataset.x);
     if(!confirm(`“${s.title}” va uning barcha savollarini oʻchirasizmi?`))return;
+    if(s.pdf_path) await sb.storage.from("library").remove([s.pdf_path]);
     const {error}=await sb.from("question_sets").delete().eq("id",s.id);
     toast(error?"Oʻchmadi":"Oʻchirildi"); go("tests",null,{grade});
   });
+}
+
+
+function openSet(s){
+  if(s.pdf_path){ state.pdfSet=s; go("tests",null,{view:"pdf",cat:s.category||"topic",grade:s.grade}); }
+  else startTest(s);
+}
+function setTile(s){
+  return `<div class="tile" style="cursor:default"><span class="ic">${s.pdf_path?"📄":"💍"}</span><span class="grow"><b>${esc(s.title)}</b>
+    <small>${s.qcount} ta savol${s.time_limit>0?` · ⏱ ${s.time_limit} daqiqa`:""}</small></span>
+    <button class="btn small" data-s="${s.id}" type="button">Boshlash</button>
+    ${state.isTeacher?`<button class="btn danger small" data-x="${s.id}" type="button">Oʻchirish</button>`:""}</div>`;
+}
+async function renderTestsRoot(){
+  const v=$("view");
+  let qa=sb.from("question_sets").select("category,kind");
+  if(!state.isTeacher) qa=qa.neq("kind","placement");
+  const {data:all}=await qa;
+  const cnt=k=>(all||[]).filter(x=>(x.category||"topic")===k).length;
+  const cats=[["topic","📚","Mavzulashtirilgan testlar","Sinf va mavzular boʻyicha"],["dtm","🎯","DTM testlar","DTM uslubidagi variantlar"],["milliy","🏅","Milliy sertifikat testlar","Sertifikat imtihoni uslubida"]];
+  let h=`<h1>Testlar</h1>`;
+  if(state.isTeacher) h+=`<button class="btn" id="newPdf" type="button" style="margin-top:12px">+ PDF test yuklash (titul bilan)</button>`;
+  h+=cats.map(([k,ic,t,s])=>`<button class="tile" data-c="${k}" type="button"><span class="ic">${ic}</span><span class="grow"><b>${t}</b><small>${s} · ${cnt(k)} ta</small></span></button>`).join("");
+  h+=`<h2 style="margin-top:28px">Natijalar doskasi</h2>`;
+  if(!state.board.length) h+=`<div class="empty">Hozircha natija yoʻq.</div>`;
+  else h+=`<div class="list">`+state.board.slice(0,50).map((r,i)=>{
+    const mine=state.me&&r.full_name===state.me.full_name&&Number(r.points)===Number(state.me.points);
+    return `<div class="li ${mine?"me":""}"><div class="n">${i+1}</div><div class="grow"><b>${esc(r.full_name)}</b></div><div class="p">${num(r.points)}</div></div>`}).join("")+`</div>`;
+  v.innerHTML=h;
+  v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>go("tests",null,{cat:b.dataset.c}));
+  const np=$("newPdf"); if(np) np.onclick=()=>go("tests",null,{view:"pdfnew",cat:"dtm"});
+}
+async function renderCatList(cat){
+  const v=$("view"), T={dtm:"DTM testlar",milliy:"Milliy sertifikat testlar"}[cat]||"Testlar";
+  v.innerHTML=head(T)+(state.isTeacher?`<button class="btn" id="newPdf" type="button">+ PDF test yuklash (titul bilan)</button>`:"")+`<div id="sets">${SPIN}</div>`;
+  $("bk").onclick=()=>go("tests");
+  const np=$("newPdf"); if(np) np.onclick=()=>go("tests",null,{view:"pdfnew",cat});
+  const {data,error}=await sb.from("question_sets").select("*").eq("category",cat).order("created_at",{ascending:false});
+  const box=$("sets"); if(!box) return;
+  if(error){msgErr(box,error);return}
+  const sets=data||[];
+  if(!sets.length){box.innerHTML=`<div class="empty">Hali test yoʻq.</div>`;return}
+  box.innerHTML=sets.map(setTile).join("");
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSet(sets.find(x=>String(x.id)===b.dataset.s)));
+  box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
+    const s=sets.find(x=>String(x.id)===b.dataset.x);
+    if(!confirm(`“${s.title}” ni oʻchirasizmi?`))return;
+    if(s.pdf_path) await sb.storage.from("library").remove([s.pdf_path]);
+    const {error}=await sb.from("question_sets").delete().eq("id",s.id);
+    toast(error?"Oʻchmadi":"Oʻchirildi"); go("tests",null,{cat});
+  });
+}
+function cleanKey(t){
+  return String(t||"").toUpperCase().replace(/А/g,"A").replace(/В/g,"B").replace(/С/g,"C").replace(/Д/g,"D").replace(/[^A-D]/g,"");
+}
+function renderPdfForm(){
+  const v=$("view"), c=state.ctx, cat0=c.cat||"dtm";
+  v.innerHTML=head("PDF test yuklash")+`<div class="card">
+    <label style="margin-top:0" for="pft">Test nomi</label><input id="pft" placeholder="Masalan: DTM · 1-variant">
+    <label for="pfc">Boʻlim</label><select id="pfc"><option value="topic">Mavzulashtirilgan</option><option value="dtm">DTM</option><option value="milliy">Milliy sertifikat</option></select>
+    <div id="pfgw"><label for="pfg">Sinf</label><select id="pfg">${gradeOpts(state.me?state.me.grade:6)}</select></div>
+    <label for="pff">PDF fayl</label><input id="pff" type="file" accept="application/pdf">
+    <label for="pfk">Javoblar kaliti (masalan: ABCDDCBA...)</label><textarea id="pfk" placeholder="ABCDDCBACD..." autocapitalize="characters"></textarea>
+    <p class="hint" id="pfn">0 ta javob</p>
+    <div class="err" id="pferr"></div>
+    <button class="btn" id="pfgo" type="button" style="margin-top:6px">Saqlash</button></div>`;
+  $("pfc").value=cat0;
+  const sync=()=>{ $("pfgw").classList.toggle("hidden",$("pfc").value!=="topic"); $("pfn").textContent=cleanKey($("pfk").value).length+" ta javob"; };
+  $("pfc").onchange=sync; $("pfk").oninput=sync; sync();
+  $("bk").onclick=()=>go("tests",null,cat0==="topic"?{cat:"topic"}:{cat:cat0});
+  $("pfgo").onclick=async()=>{
+    const err=$("pferr"); err.textContent="";
+    const title=$("pft").value.trim(), cat=$("pfc").value, f=$("pff").files[0], key=cleanKey($("pfk").value);
+    if(!title){err.textContent="Test nomini yozing.";return}
+    if(!f){err.textContent="PDF faylni tanlang.";return}
+    if(key.length<1){err.textContent="Javoblar kalitini yozing (A, B, C, D harflari).";return}
+    const btn=$("pfgo"); btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+    const path=`tests/${Date.now()}-${Math.random().toString(36).slice(2,7)}.pdf`;
+    try{
+      const up=await sb.storage.from("library").upload(path,f,{contentType:"application/pdf"});
+      if(up.error) throw up.error;
+      const grade=cat==="topic"?+$("pfg").value:11;
+      const {data:set,error}=await sb.from("question_sets").insert({title,grade,per_try:0,qcount:key.length,kind:"topic",time_limit:0,category:cat,pdf_path:path}).select().single();
+      if(error){ await sb.storage.from("library").remove([path]); throw error }
+      const {error:e2}=await sb.from("pdf_keys").insert({set_id:set.id,answers:key});
+      if(e2){ await sb.from("question_sets").delete().eq("id",set.id); await sb.storage.from("library").remove([path]); throw e2 }
+      toast(`Saqlandi: ${key.length} ta savol`);
+      go("tests",null,cat==="topic"?{cat:"topic",grade}:{cat});
+    }catch(e){ err.textContent="Saqlanmadi: "+(e&&e.message||e); btn.disabled=false; btn.textContent="Saqlash"; }
+  };
+}
+async function renderPdfTest(){
+  const s=state.pdfSet, v=$("view");
+  if(!s){ go("tests"); return }
+  state.learning=true;
+  const n=s.qcount, ans=Array(n).fill(""), L4=["A","B","C","D"];
+  const back=()=>go("tests",null,s.category==="topic"?{cat:"topic",grade:s.grade}:{cat:s.category});
+  v.innerHTML=head(s.title)+`<div id="pdfPages"><p class="muted" style="padding:40px 0;text-align:center"><span class="spin"></span></p></div>
+    <h3 style="margin-top:22px">Javoblar varaqasi</h3><div class="card" id="titul"></div>
+    <div class="err" id="pterr"></div><button class="btn" id="ptGo" type="button" style="margin-top:14px">Tekshirish</button>`;
+  $("bk").onclick=back;
+  $("titul").innerHTML=ans.map((_,i)=>`<div class="trow" data-i="${i}"><span class="tn">${i+1}</span>${L4.map(l=>`<button type="button" class="bub" data-l="${l}">${l}</button>`).join("")}</div>`).join("");
+  $("titul").onclick=e=>{
+    const b=e.target.closest(".bub"); if(!b) return;
+    const row=b.parentNode, i=+row.dataset.i, l=b.dataset.l;
+    ans[i]=ans[i]===l?"":l;
+    row.querySelectorAll(".bub").forEach(x=>x.classList.toggle("on",x.dataset.l===ans[i]));
+  };
+  (async()=>{
+    const box=$("pdfPages");
+    try{
+      await loadPdfJs();
+      const {data,error}=await sb.storage.from("library").download(s.pdf_path);
+      if(error) throw error;
+      const doc=await pdfjsLib.getDocument({data:await data.arrayBuffer()}).promise;
+      if(box!==$("pdfPages")) return;
+      box.innerHTML="";
+      const w=box.clientWidth||360, dpr=Math.min(window.devicePixelRatio||1,2.5);
+      for(let p=1;p<=doc.numPages;p++){
+        const page=await doc.getPage(p), v1=page.getViewport({scale:1}), vp=page.getViewport({scale:w*dpr/v1.width});
+        if(box!==$("pdfPages")){ doc.destroy(); return }
+        const cv=document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height; cv.className="pdfpg";
+        cv.oncontextmenu=e=>e.preventDefault(); box.appendChild(cv);
+        const cx=cv.getContext("2d");
+        await page.render({canvasContext:cx,viewport:vp}).promise;
+        drawMark(cx,vp.width,vp.height);
+      }
+    }catch(e){ if(box===$("pdfPages")) box.innerHTML=`<div class="empty">PDF ochilmadi.<br><small>${esc(e&&e.message||e)}</small></div>`; }
+  })();
+  $("ptGo").onclick=()=>{
+    const left=ans.filter(x=>!x).length;
+    const ov=document.createElement("div"); ov.className="ov";
+    ov.innerHTML=`<div class="ovbox"><p style="font-size:19px;font-weight:800;margin:0">Barcha javoblarni belgiladingizmi?</p>${left?`<p class="muted" style="margin:8px 0 0">${left} ta savol belgilanmagan.</p>`:""}<div class="two"><button class="btn ghost" id="ovNo" type="button">Yoʻq</button><button class="btn" id="ovYes" type="button">Ha</button></div></div>`;
+    document.body.appendChild(ov);
+    $("ovNo").onclick=()=>ov.remove();
+    $("ovYes").onclick=async()=>{
+      ov.remove();
+      const btn=$("ptGo"); btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+      const {data:r,error}=await sb.rpc("pdf_test_check",{p_set:s.id,p_answers:ans.map(x=>x||"-").join("")});
+      if(error||!r){ toast("Tekshirib boʻlmadi: "+(error&&error.message||"")); btn.disabled=false; btn.textContent="Tekshirish"; return }
+      drawPdfResult(s,ans,r); nurSync();
+    };
+  };
+}
+function drawPdfResult(s,ans,r){
+  const v=$("view"), pc=r.total?Math.round(r.correct/r.total*100):0, L4=["A","B","C","D"];
+  const rows=Array.from({length:r.total},(_,i)=>{
+    const right=r.key[i], mine=ans[i];
+    return `<div class="trow"><span class="tn">${i+1}</span>${L4.map(l=>`<span class="bub ${l===right?"ok":(l===mine?"bad":"")}" style="display:grid;place-items:center">${l}</span>`).join("")}</div>`;
+  }).join("");
+  v.innerHTML=head("Natija")+`<div class="card" style="text-align:center"><p class="muted" style="margin:0">${r.attempt_no}-urinish</p><div class="big">${r.correct} / ${r.total}</div><p class="muted" style="margin-top:6px">${pc}% toʻgʻri</p></div>
+    <div class="two"><button class="btn" id="again" type="button">Qayta ishlash</button><button class="btn ghost" id="toList" type="button">Testlarga</button></div>
+    <h3 style="margin-top:24px">Toʻgʻri javoblar (yashil), xatolaringiz (qizil)</h3><div class="card">${rows}</div>`;
+  const back=()=>go("tests",null,s.category==="topic"?{cat:"topic",grade:s.grade}:{cat:s.category});
+  $("bk").onclick=$("toList").onclick=back;
+  $("again").onclick=()=>go("tests",null,{view:"pdf",cat:s.category||"topic",grade:s.grade});
 }
 
 /* ---------- ustoz: PDF dan test yaratish ---------- */
@@ -1577,10 +1995,17 @@ async function renderImages(){
   if(error){msgErr(box,error);return}
   const list=data||[];
   if(!list.length){box.innerHTML=`<div class="empty">Bu sinfda hali mashq yoʻq.</div>`;return}
-  box.innerHTML=`<button class="btn" id="go15" type="button">Boshlash</button>
+  box.innerHTML=`<button class="btn" id="go15" type="button">Boshlash${state.isTeacher?"":" · 5 ☄️ Nur"}</button>
     ${state.isTeacher?`<h3 style="margin-top:22px">${list.length} ta mashq</h3>`+list.map(e=>`<div class="li">${e.image_path?`<img class="thumb" src="${esc(imgUrl(e.image_path))}" alt="">`:""}
       <div class="grow"><b>${esc(e.title)}</b></div><button class="btn danger small" data-x="${e.id}" type="button">Oʻchirish</button></div>`).join(""):""}`;
-  $("go15").onclick=()=>startRun(list,{kind:c.kind,grade});
+  $("go15").onclick=async()=>{
+    if(!state.isTeacher){
+      const {data:nb,error:ne}=await sb.rpc("nur_spend",{p_ref:c.kind});
+      if(ne){ toast(/yetarli/i.test(ne.message)?"Nur yetarli emas. Dars va test ishlab Nur toʻplang ☄️":"Xatolik: "+ne.message); return }
+      state.nur=Number(nb||0);
+    }
+    startRun(list,{kind:c.kind,grade});
+  };
   box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
     const e=list.find(x=>String(x.id)===b.dataset.x);
     if(!confirm(`“${e.title}” ni oʻchirasizmi?`))return;
