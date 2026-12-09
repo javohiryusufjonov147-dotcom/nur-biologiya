@@ -236,7 +236,6 @@ textarea{min-height:100px;resize:vertical}
 .bub{flex:1;max-width:58px;aspect-ratio:1;min-height:0;height:auto;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);font-weight:800;font-size:16px;cursor:pointer;padding:0}
 .bub.on,.bub.ok{background:#22c55e;border-color:#22c55e;color:#04210f}
 .bub.bad{background:var(--danger);border-color:var(--danger);color:#2a0a05}
-.ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}
 .pdfpg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px;background:#fff}
 </style>
 </head>
@@ -546,10 +545,50 @@ async function logout(){
   $("pass").value="";
 }
 
+
+function showTour(){
+  const S=[["📚","Darslar","6–11-sinf darslari. Har dars 2 mavzu: 5 daqiqa oʻqiysiz, soʻng test yechasiz."],
+    ["📝","Testlar","Mavzulashtirilgan, DTM va Milliy sertifikat testlari. PDF test va javoblar varaqasi (titul) bilan."],
+    ["☄️","Nur","Kuniga 15 daqiqa dars — 1 Nur. Darsdan keyingi testda 13 tadan koʻp toʻgʻri — 2 Nur. Testlarda 1-urinishda 25 tadan koʻp toʻgʻri — 3 Nur."],
+    ["🪐","Sayyorangiz","Har kuni oʻqisangiz sayyorangiz oʻsadi. Faol kunlaringiz, ballingiz va sayyora darajangiz Bosh sahifada."],
+    ["🖼","Mashqlar","Rasmli, solishtirish, qismini topish mashqlari. Har bir mashq turi 5 Nur turadi."],
+    ["🏆","Reyting va obuna","Natijalar doskasida oʻrningizni koʻring. 1 kun bepul sinov, keyin oylik obuna."]];
+  let i=0;
+  const el=document.createElement("div"); el.className="ov"; document.body.appendChild(el);
+  const done=()=>{ try{localStorage.setItem("nb_tour","1")}catch(e){} el.remove(); };
+  const draw=()=>{
+    const [ic,t,d]=S[i], last=i===S.length-1;
+    el.innerHTML=`<div class="ovbox"><div style="font-size:54px" aria-hidden="true">${ic}</div><h2 style="margin-top:8px">${t}</h2><p class="muted" style="margin-top:10px">${d}</p>
+      <div style="display:flex;justify-content:center;gap:6px;margin:16px 0">${S.map((_,k)=>`<i style="width:8px;height:8px;border-radius:50%;background:${k===i?"var(--accent)":"var(--line)"}"></i>`).join("")}</div>
+      <button class="btn" id="tN" type="button">${last?"Roʻyxatdan oʻtish":"Keyingi"}</button>
+      ${last?"":`<button class="btn ghost" id="tS" type="button" style="margin-top:8px">Oʻtkazib yuborish</button>`}</div>`;
+    $("tN").onclick=()=>{ if(last) done(); else { i++; draw(); } };
+    const sk=$("tS"); if(sk) sk.onclick=done;
+  };
+  draw();
+}
+async function maybeInfo2(){
+  if(state.isTeacher||!state.me) return;
+  try{ if(localStorage.getItem("nb_info2")) return }catch(e){}
+  const {data}=await sb.from("attempts").select("grade,lesson").eq("passed",true);
+  const n=new Set((data||[]).map(x=>x.grade+"-"+x.lesson)).size;
+  if(n<2) return;
+  try{localStorage.setItem("nb_info2","1")}catch(e){}
+  const el=document.createElement("div"); el.className="ov";
+  el.innerHTML=`<div class="ovbox"><div style="font-size:44px" aria-hidden="true">🎉</div><h2 style="margin-top:8px">2 ta darsni oʻtdingiz!</h2>
+    <p style="margin-top:10px"><b>Obuna:</b> sinov muddati tugagach darslar obuna bilan ochiq turadi. Obuna holatingiz Bosh sahifada koʻrinadi.</p>
+    <p style="margin-top:10px"><b>Nur ☄️:</b> dars va test ishlab Nur toʻplaysiz, uni Mashqlar boʻlimida ishlatasiz (har mashq turi 5 Nur).</p>
+    <button class="btn" id="i2h" type="button" style="margin-top:14px">Bosh sahifaga</button>
+    <button class="btn ghost" id="i2c" type="button" style="margin-top:8px">Davom etish</button></div>`;
+  document.body.appendChild(el);
+  $("i2c").onclick=()=>el.remove();
+  $("i2h").onclick=()=>{ el.remove(); go("home"); };
+}
+
 /* ---------- yuklash ---------- */
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){ $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode("reg"); return }
+  if(!session){ $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); setMode("reg"); try{ if(!localStorage.getItem("nb_tour")) showTour() }catch(e){} return }
   state.user=session.user;
   const [m,t]=await Promise.all([
     sb.from("students").select("*").eq("id",state.user.id).maybeSingle(),
@@ -563,11 +602,12 @@ async function boot(){
   $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
   if(!state.isTeacher && showLocked()) return;
   buildNav(); startUsage(); startSubTimer();
-  if(justReg){ justReg=false; showWelcomeTrial(); }
+  if(justReg){ justReg=false; window.__nbNew=true; showWelcomeTrial(); }
   if(await maybePlacement()) return;
   const hm=/^#darslar(\d+)/.exec(location.hash);
   if(hm){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} await go("lessons",null,{grade:+hm[1]}); }
-  else await go("home");
+  else await go(window.__nbNew&&!state.isTeacher?"lessons":"home");
+  window.__nbNew=false; maybeInfo2();
 }
 
 function showLocked(){
@@ -982,7 +1022,7 @@ async function renderNur(){
     +`<div class="card"><div class="row"><b>Kuniga 15 daqiqa dars qilsangiz</b><b style="color:#ffb347">+1 ☄️</b></div><div class="bar" style="margin:10px 0 4px"><i style="width:${pc}%"></i></div><small class="muted">Bugun: ${mins}/15 daqiqa</small></div>`
     +`<div class="card"><div class="row"><b>Dars testida 13 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+2 ☄️</b></div><small class="muted">Har bir dars uchun 1 marta</small></div>`
     +`<div class="card"><div class="row"><b>Testlar boʻlimida 25 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+3 ☄️</b></div><small class="muted">Birinchi urinishda, har bir test uchun 1 marta</small></div>`
-    +`<h3 style="margin-top:22px">Nima uchun kerak</h3><div class="card"><p class="muted">Yigʻgan Nur’ingizni Mashqlar boʻlimida qiziqarli ishlarga sarflaysiz. Tez orada.</p></div>`
+    +`<h3 style="margin-top:22px">Nima uchun kerak</h3><div class="card"><p class="muted">Yigʻgan Nur’ingizni Mashqlar boʻlimida ishlatasiz: har bir mashq turi 5 Nur turadi.</p></div>`
     +`<h3 style="margin-top:22px">Tarix</h3>`+(rows?`<div class="list">${rows}</div>`:`<div class="empty">Hozircha Nur yoʻq. Bugun 15 daqiqa dars qiling!</div>`);
   $("bk").onclick=()=>go("home");
 }
@@ -1458,7 +1498,7 @@ async function renderPdfTest(){
   $("ptGo").onclick=()=>{
     const left=ans.filter(x=>!x).length;
     const ov=document.createElement("div"); ov.className="ov";
-    ov.innerHTML=`<div class="card" style="max-width:360px;width:100%;text-align:center"><p style="font-size:19px;font-weight:800;margin:0">Barcha javoblarni belgiladingizmi?</p>${left?`<p class="muted" style="margin:8px 0 0">${left} ta savol belgilanmagan.</p>`:""}<div class="two"><button class="btn ghost" id="ovNo" type="button">Yoʻq</button><button class="btn" id="ovYes" type="button">Ha</button></div></div>`;
+    ov.innerHTML=`<div class="ovbox"><p style="font-size:19px;font-weight:800;margin:0">Barcha javoblarni belgiladingizmi?</p>${left?`<p class="muted" style="margin:8px 0 0">${left} ta savol belgilanmagan.</p>`:""}<div class="two"><button class="btn ghost" id="ovNo" type="button">Yoʻq</button><button class="btn" id="ovYes" type="button">Ha</button></div></div>`;
     document.body.appendChild(ov);
     $("ovNo").onclick=()=>ov.remove();
     $("ovYes").onclick=async()=>{
@@ -1851,10 +1891,17 @@ async function renderImages(){
   if(error){msgErr(box,error);return}
   const list=data||[];
   if(!list.length){box.innerHTML=`<div class="empty">Bu sinfda hali mashq yoʻq.</div>`;return}
-  box.innerHTML=`<button class="btn" id="go15" type="button">Boshlash</button>
+  box.innerHTML=`<button class="btn" id="go15" type="button">Boshlash${state.isTeacher?"":" · 5 ☄️ Nur"}</button>
     ${state.isTeacher?`<h3 style="margin-top:22px">${list.length} ta mashq</h3>`+list.map(e=>`<div class="li">${e.image_path?`<img class="thumb" src="${esc(imgUrl(e.image_path))}" alt="">`:""}
       <div class="grow"><b>${esc(e.title)}</b></div><button class="btn danger small" data-x="${e.id}" type="button">Oʻchirish</button></div>`).join(""):""}`;
-  $("go15").onclick=()=>startRun(list,{kind:c.kind,grade});
+  $("go15").onclick=async()=>{
+    if(!state.isTeacher){
+      const {data:nb,error:ne}=await sb.rpc("nur_spend",{p_ref:c.kind});
+      if(ne){ toast(/yetarli/i.test(ne.message)?"Nur yetarli emas. Dars va test ishlab Nur toʻplang ☄️":"Xatolik: "+ne.message); return }
+      state.nur=Number(nb||0);
+    }
+    startRun(list,{kind:c.kind,grade});
+  };
   box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
     const e=list.find(x=>String(x.id)===b.dataset.x);
     if(!confirm(`“${e.title}” ni oʻchirasizmi?`))return;
