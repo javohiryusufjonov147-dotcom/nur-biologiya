@@ -237,6 +237,20 @@ textarea{min-height:100px;resize:vertical}
 .bub.on,.bub.ok{background:#22c55e;border-color:#22c55e;color:#04210f}
 .bub.bad{background:var(--danger);border-color:var(--danger);color:#2a0a05}
 .pdfpg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px;background:#fff}
+
+.fhead{display:flex;align-items:center;justify-content:space-around;gap:10px;margin-top:8px}
+.fring{position:relative;width:150px;height:150px;flex:none}.fring svg{position:absolute;inset:0}
+.fring .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fpl{width:150px;height:150px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:76px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fst{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px}.fst b{display:block;font-size:24px}.fst small{color:var(--muted)}
+.wk{display:flex;justify-content:space-between;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 6px;margin-top:10px}
+.wk .wd{text-align:center;flex:1}.wk .wc{width:40px;height:40px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:800;border:2.5px solid transparent}
+.wk .wc.act{background:var(--accent);color:var(--accent-ink)}.wk .wc.td{border-color:var(--gold)}.wk small{display:block;color:var(--muted);font-size:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.cal .ch{text-align:center;color:var(--muted);font-size:12px}
+.cd{min-height:60px;border-radius:12px;background:var(--surface2);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;gap:1px;padding:2px}
+.cd.z{background:transparent}.cd.act{border-color:var(--accent);background:#10312b}.cd.td{outline:2px solid var(--gold)}.cd.fu{opacity:.35}
+.cd .dn{font-weight:800}.cd small{font-size:10px;color:var(--muted)}.cd i{font-style:normal;font-size:15px;line-height:1}
 </style>
 </head>
 <body>
@@ -1008,23 +1022,72 @@ async function nurSync(){
     if(data){ state.nur=Number(data.balance||0); if(data.gained>0) setTimeout(()=>toast("+"+data.gained+" Nur ☄️ qoʻshildi!"),700); }
   }catch(e){}
 }
+
 async function renderNur(){
-  const v=$("view"); v.innerHTML=head("Nur ☄️")+SPIN; $("bk").onclick=()=>go("home");
+  const v=$("view"); v.innerHTML=head("Faollik")+SPIN; $("bk").onclick=()=>go("home");
   await nurSync();
-  const {data}=await sb.from("nur_log").select("kind,ref,amount,created_at").order("created_at",{ascending:false}).limit(20);
+  const [ud,nl,ps]=await Promise.all([
+    sb.from("usage_days").select("day,seconds").order("day",{ascending:true}).limit(800),
+    sb.from("nur_log").select("kind,ref,amount,created_at").order("created_at",{ascending:false}).limit(300),
+    sb.rpc("planet_state")]);
   if(state.sub!=="nur") return;
-  const mins=Math.min(15,Math.floor((state.todaySec||0)/60)), pc=Math.min(100,Math.round((state.todaySec||0)/9));
-  const KN={daily:"Kunlik 15 daqiqa",lesson:"Dars testi",test:"Testlar boʻlimi"};
-  const rows=(data||[]).map(r=>`<div class="li"><div class="grow"><b>${esc(KN[r.kind]||r.kind)}</b><small>${dateUz(r.created_at)}</small></div><div class="p" style="color:${r.amount<0?"var(--danger)":"#ffb347"}">${r.amount>0?"+":""}${r.amount} ☄️</div></div>`).join("");
-  v.innerHTML=head("Nur ☄️")
-    +`<div class="nurhero"><div class="nbig">☄️ ${num(state.nur||0)}</div><div class="muted">Sizning Nur’ingiz</div></div>`
+  const P=ps.data||state.planet||{grow:0,path:null,today:0};
+  if(ps.data){ state.planet=P; state.todaySec=P.today||0; }
+  const pad=n=>String(n).padStart(2,"0");
+  const todayKey=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tashkent"});
+  const days={}; (ud.data||[]).forEach(r=>{days[String(r.day).slice(0,10)]=Number(r.seconds||0)});
+  days[todayKey]=Math.max(days[todayKey]||0,state.todaySec||0);
+  const log=nl.data||[];
+  const earned=log.filter(r=>r.amount>0).reduce((a,r)=>a+r.amount,0);
+  const totalMin=Math.floor(Object.values(days).reduce((a,b)=>a+b,0)/60);
+  const activeDays=Object.values(days).filter(s=>s>=DAY_NORM).length;
+  const SL=stageList(P.path), cur=SL[stageIdx(P.grow)];
+  const stageAt={}; let cum=0;
+  Object.keys(days).sort().forEach(k=>{ if(days[k]>=DAY_NORM){ cum++; stageAt[k]=SL[stageIdx(cum)].e; } });
+  const sec=state.todaySec||0, pc=Math.min(1,sec/DAY_NORM), R=60, C=2*Math.PI*R, mins=Math.min(15,Math.floor(sec/60));
+  const KN={daily:"Kunlik 15 daqiqa",lesson:"Dars testi",test:"Testlar boʻlimi",spend:"Mashq (sarf)"};
+  const rows=log.slice(0,20).map(r=>`<div class="li"><div class="grow"><b>${esc(KN[r.kind]||r.kind)}</b><small>${dateUz(r.created_at)}</small></div><div class="p" style="color:${r.amount<0?"var(--danger)":"#ffb347"}">${r.amount>0?"+":""}${r.amount} ☄️</div></div>`).join("");
+  const WD=["Du","Se","Ch","Pa","Ju","Sh","Ya"], MN=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+  const [ty,tm,td]=todayKey.split("-").map(Number);
+  const tdate=new Date(Date.UTC(ty,tm-1,td)), mon=new Date(tdate.getTime()-((tdate.getUTCDay()+6)%7)*864e5);
+  const week=WD.map((w,i)=>{
+    const d=new Date(mon.getTime()+i*864e5), k=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`, s=days[k]||0;
+    return `<div class="wd"><div class="wc ${s>=DAY_NORM?"act":""} ${k===todayKey?"td":""}">${d.getUTCDate()}</div><small>${w}</small><small>${s?Math.floor(s/60)+" daq":"–"}</small></div>`;
+  }).join("");
+  let off=0;
+  const calHtml=()=>{
+    const d=new Date(Date.UTC(ty,tm-1+off,1)), y=d.getUTCFullYear(), m=d.getUTCMonth();
+    const first=(d.getUTCDay()+6)%7, dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    let c=WD.map(w=>`<div class="ch">${w}</div>`).join("");
+    for(let i=0;i<first;i++) c+=`<div class="cd z"></div>`;
+    for(let n=1;n<=dim;n++){
+      const k=`${y}-${pad(m+1)}-${pad(n)}`, s=days[k]||0, act=s>=DAY_NORM;
+      c+=`<div class="cd ${act?"act":""} ${k===todayKey?"td":""} ${k>todayKey?"fu":""}"><span class="dn">${n}</span>${s?`<small>${Math.floor(s/60)} daq</small>`:""}${act?`<i>${stageAt[k]||""}</i>`:""}</div>`;
+    }
+    return `<div class="row" style="margin-top:8px"><button class="btn ghost small" id="calP" type="button">‹</button><b>${MN[m]} ${y}</b><button class="btn ghost small" id="calN" type="button">›</button></div><div class="cal">${c}</div>`;
+  };
+  v.innerHTML=head("Faollik")
+    +`<div class="fhead"><div class="fring"><svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="12"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${pc>=1?"var(--gold)":"var(--accent)"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 75 75)"/></svg>
+      <div class="ct"><small class="muted">Bugungi reja</small><b style="font-size:28px">${mins}/15</b><span class="badge g">☄️ +1</span></div></div>
+      <div style="text-align:center"><div class="fpl" aria-hidden="true">${cur.e}</div><div style="margin-top:6px;font-weight:800;max-width:150px">${cur.name}</div></div></div>`
+    +`<button class="btn" id="fGo" type="button" style="margin-top:16px">Dars oʻqish ›</button>`
+    +`<div class="fgrid"><div class="fst"><b style="color:#ffb347">☄️ ${num(state.nur||0)}</b><small>Hozirgi Nur</small></div>
+      <div class="fst"><b>☄️ ${num(earned)}</b><small>Jami yutgan Nur</small></div>
+      <div class="fst"><b>⏱ ${num(totalMin)}</b><small>Jami daqiqa</small></div>
+      <div class="fst"><b>🔥 ${num(activeDays)}</b><small>Faol kunlar (15+ daqiqa)</small></div></div>`
+    +`<h3 style="margin-top:22px">Faolligingiz</h3><div class="wk">${week}</div>`
+    +`<h3 style="margin-top:22px">Kalendar</h3><div class="card" id="calBox">${calHtml()}</div>`
+    +`<p class="hint">Yashil katak: kuniga 15 daqiqa bajarilgan kun. Belgi — shu kungacha sayyorangiz yetgan bosqich.</p>`
     +`<h3 style="margin-top:22px">Qanday yigʻiladi</h3>`
-    +`<div class="card"><div class="row"><b>Kuniga 15 daqiqa dars qilsangiz</b><b style="color:#ffb347">+1 ☄️</b></div><div class="bar" style="margin:10px 0 4px"><i style="width:${pc}%"></i></div><small class="muted">Bugun: ${mins}/15 daqiqa</small></div>`
+    +`<div class="card"><div class="row"><b>Kuniga 15 daqiqa dars qilsangiz</b><b style="color:#ffb347">+1 ☄️</b></div></div>`
     +`<div class="card"><div class="row"><b>Dars testida 13 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+2 ☄️</b></div><small class="muted">Har bir dars uchun 1 marta</small></div>`
     +`<div class="card"><div class="row"><b>Testlar boʻlimida 25 tadan koʻp toʻgʻri</b><b style="color:#ffb347">+3 ☄️</b></div><small class="muted">Birinchi urinishda, har bir test uchun 1 marta</small></div>`
-    +`<h3 style="margin-top:22px">Nima uchun kerak</h3><div class="card"><p class="muted">Yigʻgan Nur’ingizni Mashqlar boʻlimida ishlatasiz: har bir mashq turi 5 Nur turadi.</p></div>`
-    +`<h3 style="margin-top:22px">Tarix</h3>`+(rows?`<div class="list">${rows}</div>`:`<div class="empty">Hozircha Nur yoʻq. Bugun 15 daqiqa dars qiling!</div>`);
+    +`<div class="card"><p class="muted">Yigʻgan Nur’ingizni Mashqlar boʻlimida ishlatasiz: har bir mashq turi 5 Nur turadi.</p></div>`
+    +`<h3 style="margin-top:22px">Nur tarixi</h3>`+(rows?`<div class="list">${rows}</div>`:`<div class="empty">Hozircha Nur yoʻq. Bugun 15 daqiqa dars qiling!</div>`);
   $("bk").onclick=()=>go("home");
+  $("fGo").onclick=()=>go("lessons");
+  const bind=()=>{ $("calP").onclick=()=>{off--;$("calBox").innerHTML=calHtml();bind()}; $("calN").onclick=()=>{off++;$("calBox").innerHTML=calHtml();bind()}; };
+  bind();
 }
 function renderHome(){
   const me=state.me;
