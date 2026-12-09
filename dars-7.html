@@ -2937,7 +2937,7 @@ setInterval(function(){
   if(Date.now()-nbAct>120000) return;                         // 2 daqiqa tegilmasa sanamaydi
   NBSB.rpc("add_usage",{p_seconds:30}).then(function(){},function(){});
 },30000);
-function nbExit(){ location.href = "index.html#darslar" + NBG; }
+function nbExit(){ location.href = NBP.guest ? "index.html#mehmon" : "index.html#darslar" + NBG; }
 function nbMsg(title, text, btn){
   app.innerHTML = '<div class="center" style="padding-top:40px"><h1>'+title+'</h1><p class="soft">'+text+'</p></div><div style="height:14px"></div>'+
     (btn||'<button class="btn" data-nb="exit">Darslarga qaytish</button>');
@@ -2953,7 +2953,7 @@ startTest = function(mode){ S.nbSent = false; return _nbStart(mode); };
 async function nbSubmit(failed){
   if(S.nbSent) return; S.nbSent = true;
   app.innerHTML = '<div class="center" style="padding-top:60px"><p class="soft">Natija saqlanmoqda…</p></div>';
-  var r = await NBSB.rpc("submit_attempt", { p_grade:NBG, p_lesson:L.no, p_correct:S.correct, p_mistakes:S.errors });
+  var r = NBP.guest ? {data:0} : await NBSB.rpc("submit_attempt", { p_grade:NBG, p_lesson:L.no, p_correct:S.correct, p_mistakes:S.errors });
   if(r.error){
     S.nbSent = false;
     var m = String(r.error.message||"");
@@ -2985,7 +2985,7 @@ function nbFailScreen(){
 }
 function nbPassScreen(pts, first, triesBefore){
   var nxt = IDX.lessons[L.idx+1] && IDX.lessons[L.idx+1].file;
-  var ballTxt = pts>0
+  var ballTxt = NBP.guest ? '<p class="soft">Mehmon rejimida ball yozilmaydi. Roʻyxatdan oʻtsangiz ball, Nur va reyting saqlanadi.</p>' : pts>0
     ? '<p><b>⭐ +'+nbNum(pts)+' ball</b> reytingga qoʻshildi <span class="soft">('+(triesBefore+1)+'-urinish, har toʻgʻri javob '+nbNum(nbFactor(triesBefore))+' ball)</span></p>'+
       (nbFactor(triesBefore+1)>0?'<p class="soft">Keyingi urinishda har toʻgʻri javob '+nbNum(nbFactor(triesBefore+1))+' ball boʻladi.</p>':'')
     : '<p class="soft">Bu urinishda ball qoʻshilmadi ('+(triesBefore+1)+'-urinish).</p>';
@@ -2993,7 +2993,7 @@ function nbPassScreen(pts, first, triesBefore){
     '<h1>Dars oʻtildi!</h1><div class="score">'+S.correct+' / '+S.qs.length+'</div>'+
     '<p><b>Nur ustoz:</b> '+(S.errors===0?"Bitta ham xato yoʻq! Mana bu boshqa gap! 🔥":S.errors<=2?"Yaxshi! Kalla ishlayapti, davom et 💪":"Oʻtding, lekin tayyorgarlik yanada kuchli boʻlsin 😏")+'</p>'+
     ballTxt+
-    (first ? '<div class="card" style="margin:14px auto;max-width:300px"><div class="bigx">'+L.sticker+'</div><b>Yangi stiker!</b><div class="soft">'+esc(L.stickerName)+'</div></div>' : '')+
+    (first && !NBP.guest ? '<div class="card" style="margin:14px auto;max-width:300px"><div class="bigx">'+L.sticker+'</div><b>Yangi stiker!</b><div class="soft">'+esc(L.stickerName)+'</div></div>' : '')+
     '</div><div style="height:14px"></div>'+
     (nxt ? '<button class="btn" data-act="open" data-i="'+(L.idx+1)+'">Keyingi dars ▶</button><button class="btn ghost" data-nb="exit">Darslarga qaytish</button>' : '<button class="btn" data-nb="exit">Darslarga qaytish</button>')+
     '<button class="btn ghost" data-act="real_again">Testni qayta ishlash</button>'+
@@ -3025,15 +3025,29 @@ app.addEventListener("click", function(e){
   if(a==="retry"){ S.nbSent=false; return nbSubmit(S.errors>=MAX_ERRORS); }
 });
 
+var _nbOpen = openLesson;
+openLesson = function(i){
+  if(NBP.guest){
+    var gid = IDX.lessons[i].id, ga = [];
+    try{ ga = JSON.parse(localStorage.getItem("nb_guest_l")||"[]"); }catch(e){}
+    if(ga.indexOf(gid)<0){
+      if(ga.length>=2){ location.href = "index.html#royxat"; return; }
+      ga.push(gid); try{ localStorage.setItem("nb_guest_l", JSON.stringify(ga)); }catch(e){}
+    }
+  }
+  return _nbOpen(i);
+};
+
 /* ishga tushirish: kirgan oʻquvchi, dars hashdan olinadi */
 (async function(){
   app.innerHTML = '<p class="soft">Yuklanmoqda…</p>';
   try{
     var ss = await NBSB.auth.getSession();
     var ses = ss.data && ss.data.session;
-    if(!ses){ location.replace("index.html"); return; }
-    var t = await NBSB.rpc("is_teacher"); NBP.teacher = (t.data===true);
-    if(!NBP.teacher){
+    if(!ses && !/[?&]guest=1/.test(location.search)){ location.replace("index.html"); return; }
+    NBP.guest = !ses;
+    var t = ses ? await NBSB.rpc("is_teacher") : {data:false}; NBP.teacher = (t.data===true);
+    if(ses && !NBP.teacher){
       var me = await NBSB.from("students").select("blocked,paid_until").eq("id",ses.user.id).maybeSingle();
       var md = me.data, td = new Date(Date.now()+5*3600e3).toISOString().slice(0,10);
       if(md && (md.blocked || (md.paid_until && md.paid_until < td))){ location.replace("index.html"); return; }
@@ -3043,11 +3057,11 @@ app.addEventListener("click", function(e){
     for(i=0;i<IDX.lessons.length;i++){ if(IDX.lessons[i].id===id){ found=i; break; } }
     if(found<0){ nbExit(); return; }
     var no = IDX.lessons[found].no;
-    var at = await NBSB.from("attempts").select("passed").eq("grade",NBG).eq("lesson",no);
+    var at = NBP.guest ? {data:[]} : await NBSB.from("attempts").select("passed").eq("grade",NBG).eq("lesson",no);
     var rows = at.data||[];
     NBP.tries = rows.length; NBP.passedAny = rows.some(function(r){ return r.passed; });
     NBP.closed = (!NBP.passedAny && NBP.tries>=10);
-    NBP.ready = true;
+    NBP.ready = !NBP.guest;
     openLesson(found);
   }catch(err){
     nbMsg("Yuklab boʻlmadi","Internetni tekshirib, sahifani qayta yuklang.");
