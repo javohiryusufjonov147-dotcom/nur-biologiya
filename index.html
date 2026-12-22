@@ -1898,7 +1898,7 @@ const chip22=(on)=>"";
 const L22={"1.1": "1022-01", "1.3": "1022-01", "1.5": "1022-02", "1.6": "1022-03", "1.7": "1022-04", "1.9": "1022-05", "2.1": "1022-06", "2.2": "1022-06", "2.3": "1022-07", "2.5": "1022-08", "2.6": "1022-08", "2.8": "1022-09", "2.10": "1022-10", "2.12": "1022-11", "2.13": "1022-11", "3.1": "1022-12", "3.2": "1022-13", "3.3": "1022-14", "3.4": "1022-14", "4.1": "1022-15", "4.4": "1022-16", "4.5": "1022-16", "4.7": "1022-17", "4.9": "1022-18", "5.1": "1022-19", "5.2": "1022-20", "5.3": "1022-20", "6.1": "1022-21", "6.3": "1022-22", "6.5": "1022-23", "7.1": "1022-24", "7.3": "1022-25", "7.4": "1022-26", "7.6": "1022-26"};
 function renderLessons17(){
   const v=$("view");
-  let h=`<h1>Darslar</h1>`+gradeChips(0)+chip22(17)+`<p class="muted" style="margin-top:4px">10-sinf, eski darslik (Sharq, 2017) · kitob rasmlari bilan yangi uslubdagi darslar · faqat ustozga koʻrinadi</p><div class="list"><h3 style="margin:14px 0 4px">I bob. Biologik tizimlar haqida tushuncha</h3><button class="tile" type="button" data-l22="1017-01"><span class="ic">1</span><span class="grow"><b>Biologiya fani va hayotning tuzilish darajalari</b><small>1–2-§ · tayyor ✅</small></span></button></div>`;
+  let h=`<h1>Darslar</h1>`+gradeChips(0)+chip22(17)+`<p class="muted" style="margin-top:4px">10-sinf, eski darslik (Sharq, 2017) · kitob rasmlari bilan yangi uslubdagi darslar</p><div class="list"><h3 style="margin:14px 0 4px">I bob. Biologik tizimlar haqida tushuncha</h3><button class="tile" type="button" data-l22="1017-01"><span class="ic">1</span><span class="grow"><b>Biologiya fani va hayotning tuzilish darajalari</b><small>1–2-§ · tayyor ✅</small></span></button></div>`;
   v.innerHTML=h+logoutBlock();
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("lessons",null,{grade:+b.dataset.g}));
   v.querySelectorAll("[data-b22]").forEach(b=>b.onclick=()=>go("lessons",null,{b22:true}));
@@ -1910,12 +1910,26 @@ const B7_BOB={"I": "Tirik organizmlarning xilma-xilligi", "II": "Tiriklikning mo
 const B7=[["I", "1.1", "Biologiya — hayot haqidagi fan"], ["I", "1.2", "Tirik organizmlarning xilma-xilligi"], ["I", "1.3", "Bakteriyalar. Protoktistalar. Zamburugʻlar"], ["I", "1.4", "Oʻsimliklarning xilma-xilligi. Sporali oʻsimliklar"], ["I", "1.5", "Urugʻli oʻsimliklar"], ["I", "1.6", "Umurtqasiz hayvonlarning xilma-xilligi"], ["I", "1.7", "Baliqlar, amfibiyalar va reptiliyalar"], ["I", "1.8", "Qushlar va sutemizuvchilar"], ["II", "2.1", "Hujayra — tuzilish birligi"], ["II", "2.2", "Toʻqimalar"], ["III", "3.1", "Vegetativ organlar. Ildiz"], ["III", "3.2", "Novda"], ["III", "3.4", "Generativ organlar. Gul"], ["III", "3.5", "Meva"], ["III", "3.6", "Odam va hayvonlarning organlar sistemasi"], ["IV", "4.1", "Oʻz-oʻzini boshqarish"], ["IV", "4.3", "Nerv sistemasi"], ["V", "5.1", "Organizmlarning oziqlanishi"], ["V", "5.4", "Hayvonlarning oziqlanishi"], ["V", "5.5", "Odamning ovqat hazm qilish sistemasi"], ["VI", "6.1", "Nafas olishning mohiyati. Oʻsimliklar nafasi"], ["VI", "6.2", "Odam va hayvonlarning nafas olishi"], ["VII", "7.1", "Oʻsimliklarda moddalar transporti"], ["VII", "7.4", "Umurtqasizlarning qon aylanishi"], ["VII", "7.6", "Umurtqalilarning qon aylanishi"], ["VIII", "8.1", "Ayirish"], ["VIII", "8.2", "Odam va hayvonlarning ayirishi"], ["IX", "9.1", "Organizmlarning harakatlanishi"], ["IX", "9.3", "Umurtqasizlarning harakatlanish organlari"], ["IX", "9.5", "Umurtqalilarning tayanch-harakat organlari"], ["X", "10.1", "Organizmlarning koʻpayishi"], ["X", "10.3", "Oʻsimliklarning individual rivojlanishi"], ["X", "10.5", "Hayvonlarning koʻpayishi"], ["X", "10.6", "Hayvonlarning individual rivojlanishi"], ["XI", "11.1", "Tur, populyatsiya"], ["XI", "11.3", "Ekosistemalar. Biosfera"]];
 const L7={"1.1": "7022-01", "1.2": "7022-01", "1.3": "7022-02", "1.4": "7022-03", "1.5": "7022-03", "1.6": "7022-04", "1.7": "7022-05", "1.8": "7022-06", "2.1": "7022-07", "2.2": "7022-08", "3.1": "7022-09", "3.2": "7022-09", "3.4": "7022-10", "3.5": "7022-10", "3.6": "7022-11", "4.1": "7022-12", "4.3": "7022-12", "5.1": "7022-13", "5.4": "7022-14", "5.5": "7022-15", "6.1": "7022-16", "6.2": "7022-17", "7.1": "7022-18", "7.4": "7022-19", "7.6": "7022-19", "8.1": "7022-20", "8.2": "7022-20", "9.1": "7022-21", "9.3": "7022-22", "9.5": "7022-23", "10.1": "7022-24", "10.3": "7022-25", "10.5": "7022-26", "10.6": "7022-27", "11.1": "7022-28", "11.3": "7022-29"};
 function b7block(){
-  let bob="",h=`<h3 style="margin:16px 0 4px">7-sinf · 2022-yil darsligi (yangi darslar, faqat ustozga)</h3><div class="list">`;
+  let bob="",h=`<h3 style="margin:16px 0 4px">7-sinf · 2022-yil darsligi</h3><div class="list">`;
   B7.forEach(([b,no,t],i)=>{ if(b!==bob){bob=b;h+=`<h4 style="margin:12px 0 4px">${b} bob. ${B7_BOB[b]}</h4>`} const lid=L7[no]; h+=lid?`<button class="tile" type="button" data-l22="${lid}"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · ${+lid.split("-")[1]}-dars · tayyor ✅</small></span></button>`:`<div class="tile" style="opacity:.7"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · dars hali yoʻq</small></span></div>` });
   return h+`</div><h3 style="margin:18px 0 4px">Joriy darslar</h3>`;
 }
+const BK7=[[1, "Biologiya — hayot haqidagi fan. Xilma-xillik", "1.1, 1.2"], [2, "Bakteriyalar. Protoktistalar. Zamburugʻlar", "1.3"], [3, "Sporali va urugʻli oʻsimliklar", "1.4, 1.5"], [4, "Umurtqasiz hayvonlar xilma-xilligi", "1.6"], [5, "Baliqlar, amfibiyalar va reptiliyalar", "1.7"], [6, "Qushlar va sutemizuvchilar", "1.8"], [7, "Hujayra — tuzilish birligi", "2.1"], [8, "Toʻqimalar", "2.2"], [9, "Ildiz va novda", "3.1, 3.2"], [10, "Gul va meva", "3.4, 3.5"], [11, "Odam va hayvon organlari va organlar sistemasi", "3.6"], [12, "Nerv sistemasi va refleks", "4.1, 4.3"], [13, "Organizmlarning oziqlanishi", "5.1"], [14, "Hayvonlarning oziqlanishi", "5.4"], [15, "Odamning ovqat hazm qilish sistemasi", "5.5"], [16, "Nafas olishning mohiyati. Oʻsimliklarning nafas olishi", "6.1"], [17, "Odam va hayvonlarning nafas olishi", "6.2"], [18, "Oʻsimliklarda moddalar transporti", "7.1"], [19, "Hayvonlarning qon aylanish sistemasi", "7.4, 7.6"], [20, "Ayirish: oʻsimliklar, hayvonlar va odam", "8.1, 8.2"], [21, "Tirik organizmlarning harakatlanishi", "9.1"], [22, "Umurtqasizlarning harakatlanish organlari", "9.3"], [23, "Umurtqalilarning tayanch-harakat organlari", "9.5"], [24, "Organizmlarning koʻpayishi", "10.1"], [25, "Oʻsimliklarning individual rivojlanishi", "10.3"], [26, "Hayvonlarning koʻpayishi", "10.5"], [27, "Hayvonlarning individual rivojlanishi", "10.6"], [28, "Tur, populyatsiya", "11.1"], [29, "Ekosistemalar. Biosfera", "11.3"]];
+const BK22=[[1, "Hayot darajalari va kimyoviy tarkib", "1.1, 1.3"], [2, "Uglevodlar", "1.5"], [3, "Lipidlar", "1.6"], [4, "Oqsillar", "1.7"], [5, "Nuklein kislotalar", "1.9"], [6, "Eukariot hujayra. Qobiq va sitoplazma", "2.1, 2.2"], [7, "Membranali organoidlar", "2.3"], [8, "Yadro va prokariot hujayra", "2.5, 2.6"], [9, "Moddalar almashinuvi va energetik almashinuv", "2.8"], [10, "Irsiy axborotning amalga oshirilishi", "2.10"], [11, "Hujayra boʻlinishi: mitoz va meyoz", "2.12, 2.13"], [12, "Jinssiz koʻpayish", "3.1"], [13, "Gametogenez", "3.2"], [14, "Jinsiy koʻpayish va nasl gallanishi", "3.3, 3.4"], [15, "Irsiyat qonuniyatlari", "4.1"], [16, "Jins genetikasi va jinsga birikkan irsiylanish", "4.4, 4.5"], [17, "Oʻzgaruvchanlik", "4.7"], [18, "Genotipik oʻzgaruvchanlik turlari", "4.9"], [19, "Genetik muhandislik", "5.1"], [20, "Hujayra irsiyatini oʻzgartirish va biotexnologiya", "5.2, 5.3"], [21, "Ekosistemaning tarkibiy tuzilmasi", "6.1"], [22, "Ekologik omillar", "6.3"], [23, "Ekosistemaning trofik strukturasi", "6.5"], [24, "Evolyutsiyani harakatlantiruvchi omillar", "7.1"], [25, "Tabiiy tanlanish", "7.3"], [26, "Moslanishlar va turlarning paydo boʻlishi", "7.4, 7.6"]];
+function bookBlock(code,title,arr){
+  const flat=arr.map(x=>x[0]), acc=state.me?state.me.access:"seq";
+  const done=n=>!!(state.prog[code+"-"+n]||{}).passed;
+  let h=`<h3 style="margin:16px 0 4px">${title}</h3><p class="muted" style="margin:0 0 6px">${arr.filter(x=>done(x[0])).length} / ${arr.length} dars oʻtilgan</p><div class="list">`;
+  arr.forEach(([no,t,tp],i)=>{
+    const p=state.prog[code+"-"+no]||{tries:0,passed:false,best:0,pts:0}, closed=!p.passed&&p.tries>=10;
+    const open=state.isTeacher||acc==="all"||i===0||done(arr[i-1][0]);
+    const st=p.passed?`✅ Oʻtilgan · ${p.best}/15 · ⭐ ${num(p.pts)}`:closed?`🔒 Test yopilgan (10 urinish)`:open?(p.tries?`▶ Davom etish · ${p.tries} urinish`:`▶ Boshlash`):`🔒 Oldingi darsni oʻting`;
+    h+=`<button class="tile" type="button" data-l22="${code}-${String(no).padStart(2,"0")}" data-open="${open?1:0}" style="${open?"":"opacity:.55"}"><span class="ic">${no}</span><span class="grow"><b>${no}-dars · ${esc(t)}</b><small>${esc(tp)}-mavzu</small><small style="display:block;margin-top:2px;color:${p.passed?"var(--accent)":"var(--muted)"}">${st}</small></span></button>`;
+  });
+  return h+`</div><h3 style="margin:18px 0 4px">Joriy darslar</h3>`;
+}
 function renderLessons22(){
-  const v=$("view"); let bob="", h=`<h1>Darslar</h1>`+gradeChips(10)+`<p class="muted" style="margin-top:4px">10-sinf · ${B22.length} ta mavzu · faqat ustozga koʻrinadi</p><div class="list">`;
+  const v=$("view"); let bob="", h=`<h1>Darslar</h1>`+gradeChips(10)+`<p class="muted" style="margin-top:4px">10-sinf · ${B22.length} ta mavzu</p><div class="list">`;
   B22.forEach(([b,no,t],i)=>{ if(b!==bob){bob=b;h+=`<h3 style="margin:14px 0 4px">${b} bob. ${B22_BOB[b]}</h3>`} const lid=L22[no]; h+=lid?`<button class="tile" type="button" data-l22="${lid}"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · ${+lid.split("-")[1]}-dars · tayyor ✅</small></span></button>`:`<div class="tile" style="opacity:.7"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · dars hali yoʻq</small></span></div>` });
   v.innerHTML=h+`</div>`+logoutBlock();
   v.querySelectorAll("[data-b17]").forEach(b=>b.onclick=()=>go("lessons",null,{b17:true}));
@@ -1924,12 +1938,12 @@ function renderLessons22(){
   bindLogout();
 }
 function renderLessons(){
-  if(state.isTeacher&&(state.ctx.b22||state.ctx.b17||state.ctx.grade===10)){renderLessons22();return}
+  if(state.isTeacher&&(state.ctx.b22||state.ctx.b17)){renderLessons22();return}
   const v=$("view"), flat=flatLessons(), nx=nextLesson();
   const grade=state.ctx.grade||(nx?nx.g:(state.me&&CAT[state.me.grade]?state.me.grade:6));
   const list=flat.map((l,i)=>({l,i})).filter(o=>o.l.g===grade);
   const done=list.filter(o=>(state.prog[o.l.g+"-"+o.l.no]||{}).passed).length;
-  let h=`<h1>Darslar</h1>`+gradeChips(grade)+chip22(false)+(state.isTeacher&&grade===7?b7block():"");
+  let h=`<h1>Darslar</h1>`+gradeChips(grade)+chip22(false)+(grade===7?bookBlock(7022,"7-sinf · 2022-yil darsligi",BK7):grade===10?bookBlock(1022,"10-sinf · 2022-yil darsligi",BK22):"");
   if(!list.length){
     h+=`<div class="empty">${grade}-sinf darslari tez orada qoʻshiladi.</div>`;
   }else{
@@ -1951,7 +1965,7 @@ function renderLessons(){
     if(b.dataset.open!=="1"){toast("Avval oldingi darsni oʻting");return}
     openLessonPage(b.dataset.l);
   });
-  v.querySelectorAll("[data-l22]").forEach(b=>b.onclick=()=>openLessonPage(b.dataset.l22));
+  v.querySelectorAll("[data-l22]").forEach(b=>b.onclick=()=>{ if(b.dataset.open==="0"){toast("Avval oldingi darsni oʻting");return} openLessonPage(b.dataset.l22); });
   v.querySelectorAll("[data-b22]").forEach(b=>b.onclick=()=>go("lessons",null,{b22:true}));
   v.querySelectorAll("[data-b17]").forEach(b=>b.onclick=()=>go("lessons",null,{b17:true}));
   bindLogout();
