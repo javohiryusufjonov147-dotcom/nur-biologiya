@@ -660,7 +660,7 @@ async function boot(){
   if(justReg){ justReg=false; window.__nbNew=true; showWelcomeTrial(); }
   if(await maybePlacement()) return;
   const hm=/^#darslar(\d+)/.exec(location.hash);
-  if(hm){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} await go("lessons",null,+hm[1]===7022?{grade:7}:+hm[1]===1022?{grade:10}:+hm[1]===1017?{b17:true}:{grade:+hm[1]}); }
+  if(hm){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} await go("lessons",null,+hm[1]===7022?{grade:7,y22:true}:+hm[1]===1022?{grade:10,y22:true}:+hm[1]===1017?{b17:true}:{grade:+hm[1]}); }
   else await go(window.__nbNew&&!state.isTeacher?"lessons":"home");
   const fresh=window.__nbNew; window.__nbNew=false; if(!fresh && maybeTour()) return; maybeInfo2();
 }
@@ -1926,8 +1926,9 @@ function bookBlock(code,title,arr){
     const st=p.passed?`✅ Oʻtilgan · ${p.best}/15 · ⭐ ${num(p.pts)}`:closed?`🔒 Test yopilgan (10 urinish)`:open?(p.tries?`▶ Davom etish · ${p.tries} urinish`:`▶ Boshlash`):`🔒 Oldingi darsni oʻting`;
     h+=`<button class="tile" type="button" data-l22="${code}-${String(no).padStart(2,"0")}" data-open="${open?1:0}" style="${open?"":"opacity:.55"}"><span class="ic">${no}</span><span class="grow"><b>${no}-dars · ${esc(t)}</b><small>${esc(tp)}-mavzu</small><small style="display:block;margin-top:2px;color:${p.passed?"var(--accent)":"var(--muted)"}">${st}</small></span></button>`;
   });
-  return h+`</div><h3 style="margin:18px 0 4px">Joriy darslar</h3>`;
+  return h+`</div>`;
 }
+const lessonChips=(cur,y22)=>`<div class="chips">`+GR.map(g=>{ const b=`<button class="chip ${g===cur&&!y22?"on":""}" type="button" data-g="${g}">${g}-sinf</button>`; return g===7||g===10?b+`<button class="chip ${g===cur&&y22?"on":""}" type="button" data-g="${g}" data-y22="1">${g}-sinf 2022</button>`:b }).join("")+`</div>`;
 function renderLessons22(){
   const v=$("view"); let bob="", h=`<h1>Darslar</h1>`+gradeChips(10)+`<p class="muted" style="margin-top:4px">10-sinf · ${B22.length} ta mavzu</p><div class="list">`;
   B22.forEach(([b,no,t],i)=>{ if(b!==bob){bob=b;h+=`<h3 style="margin:14px 0 4px">${b} bob. ${B22_BOB[b]}</h3>`} const lid=L22[no]; h+=lid?`<button class="tile" type="button" data-l22="${lid}"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · ${+lid.split("-")[1]}-dars · tayyor ✅</small></span></button>`:`<div class="tile" style="opacity:.7"><span class="ic">${i+1}</span><span class="grow"><b>${esc(t)}</b><small>${no}-mavzu · dars hali yoʻq</small></span></div>` });
@@ -1941,10 +1942,13 @@ function renderLessons(){
   if(state.isTeacher&&(state.ctx.b22||state.ctx.b17)){renderLessons22();return}
   const v=$("view"), flat=flatLessons(), nx=nextLesson();
   const grade=state.ctx.grade||(nx?nx.g:(state.me&&CAT[state.me.grade]?state.me.grade:6));
+  const y22=!!state.ctx.y22&&(grade===7||grade===10);
   const list=flat.map((l,i)=>({l,i})).filter(o=>o.l.g===grade);
   const done=list.filter(o=>(state.prog[o.l.g+"-"+o.l.no]||{}).passed).length;
-  let h=`<h1>Darslar</h1>`+gradeChips(grade)+chip22(false)+(grade===7?bookBlock(7022,"7-sinf · 2022-yil darsligi",BK7):grade===10?bookBlock(1022,"10-sinf · 2022-yil darsligi",BK22):"");
-  if(!list.length){
+  let h=`<h1>Darslar</h1>`+lessonChips(grade,y22);
+  if(y22){
+    h+=grade===7?bookBlock(7022,"7-sinf · 2022-yil darsligi",BK7):bookBlock(1022,"10-sinf · 2022-yil darsligi",BK22);
+  }else if(!list.length){
     h+=`<div class="empty">${grade}-sinf darslari tez orada qoʻshiladi.</div>`;
   }else{
     h+=`<p class="muted" style="margin-top:4px">${SUBJ[grade]||""} · ${done} / ${list.length} dars oʻtilgan</p><div class="list">`;
@@ -1960,7 +1964,7 @@ function renderLessons(){
   }
   h+=logoutBlock();
   v.innerHTML=h;
-  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("lessons",null,{grade:+b.dataset.g}));
+  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("lessons",null,{grade:+b.dataset.g,y22:!!b.dataset.y22}));
   v.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
     if(b.dataset.open!=="1"){toast("Avval oldingi darsni oʻting");return}
     openLessonPage(b.dataset.l);
