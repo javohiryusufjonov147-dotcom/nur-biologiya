@@ -2031,7 +2031,7 @@ async function shrinkImage(file,maxW=1400){
 
 /* Solishtirish: rasmli juftlik savollari (sol-<sinf>.json) */
 async function solStatic(grade){
-  if(grade!==7&&grade!==8&&grade!==9) return [];
+  if(grade!==6&&grade!==7&&grade!==8&&grade!==9) return [];
   try{
     const r=await fetch("sol-"+grade+".json",{cache:"no-cache"}); if(!r.ok) return [];
     const a=await r.json();
