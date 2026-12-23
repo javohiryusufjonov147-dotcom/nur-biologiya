@@ -2038,6 +2038,15 @@ async function solStatic(grade){
     return a.map(s=>({kind:"solishtirish",title:"Solishtirish",data:{pair:s}}));
   }catch(_){return []}
 }
+/* Qismini top: darslik rasmlari (qism-<sinf>.json) */
+async function qismStatic(grade){
+  if(grade!==6) return [];
+  try{
+    const r=await fetch("qism-"+grade+".json",{cache:"no-cache"}); if(!r.ok) return [];
+    const a=await r.json();
+    return a.map(s=>({kind:"qismi",title:s.t,data:{set:s}}));
+  }catch(_){return []}
+}
 async function renderImages(){
   const c=state.ctx, v=$("view");
   if(c.view==="add") return renderExForm();
@@ -2058,11 +2067,11 @@ async function renderImages(){
   const box=$("exl");
   if(error){msgErr(box,error);return}
   const list=data||[];
-  const stat=c.kind==="solishtirish"?await solStatic(grade):[];
-  const nPair=stat.reduce((n,e)=>n+e.data.pair.qs.length,0);
+  const stat=c.kind==="solishtirish"?await solStatic(grade):c.kind==="qismi"?await qismStatic(grade):[];
+  const nPair=stat.reduce((n,e)=>n+(e.data.pair||e.data.set).qs.length,0);
   if(!list.length&&!stat.length){box.innerHTML=`<div class="empty">Bu sinfda hali mashq yoʻq.</div>`;return}
   box.innerHTML=`<button class="btn" id="go15" type="button">Boshlash${state.isTeacher?"":" · 5 ☄️ Nur"}</button>
-    ${state.isTeacher&&nPair?`<p class="muted" style="margin-top:14px">Rasmli juftliklar: ${stat.length} ta rasm, ${nPair} ta savol (dastur ichida tayyor)</p>`:""}
+    ${state.isTeacher&&nPair?`<p class="muted" style="margin-top:14px">Tayyor toʻplam: ${stat.length} ta rasm, ${nPair} ta savol (dastur ichida tayyor)</p>`:""}
     ${state.isTeacher?`<h3 style="margin-top:22px">${list.length} ta mashq</h3>`+list.map(e=>`<div class="li">${e.image_path?`<img class="thumb" src="${esc(imgUrl(e.image_path))}" alt="">`:""}
       <div class="grow"><b>${esc(e.title)}</b></div><button class="btn danger small" data-x="${e.id}" type="button">Oʻchirish</button></div>`).join(""):""}`;
   $("go15").onclick=async()=>{
@@ -2176,6 +2185,7 @@ function startRun(list,back){
     if(d.pair){ d.pair.qs.forEach(q=>steps.push({type:"sol2",e,s:d.pair,q})); return; }
     if(e.kind==="solishtirish" && !(d.a&&d.b&&d.a.items&&d.b.items)) return;
     if(e.kind==="rasmli" && !(Array.isArray(d.opts)&&d.opts.length)) return;
+    if(d.set){ d.set.qs.forEach(q=>steps.push({type:"qs",e,q,view:shuffle([{t:q.a,ok:true}].concat(q.w.map(t=>({t}))))})); return; }
     if(e.kind==="qismi" && !(e.image_path&&d.x!=null)) return;
     if(e.kind==="solishtirish"){
       d.a.items.forEach(t=>steps.push({type:"sol",e,t,side:0}));
@@ -2207,6 +2217,9 @@ function drawStep(){
     body=(e.image_path?`<div class="imgbox"><img src="${esc(imgUrl(e.image_path))}" alt="" draggable="false"></div>`:"")
       +`<h2 style="font-size:20px;line-height:1.4">${esc(d.q)}</h2><div id="opts">`
       +s.view.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="l">${LET[k]}</span><span>${esc(o.t)}</span></button>`).join("")+`</div>`;
+  }else if(s.type==="qs"){
+    body=`<h2 style="font-size:20px;line-height:1.4">${esc(s.q.q)}</h2><div class="imgbox qimg" id="ib"><img src="${esc(e.data.set.img)}" alt="" draggable="false"></div><div id="opts">`
+      +s.view.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="l">${LET[k]}</span><span>${esc(o.t)}</span></button>`).join("")+`</div>`;
   }else if(s.type==="sol2"){
     body=`<div class="imgbox" style="background:#0f1b2d">${s.s.img}</div><h2 style="font-size:20px;line-height:1.4">${esc(s.q[0])}</h2><div id="opts">`
       +[s.s.a,s.s.b].map((t,k)=>`<button class="opt" type="button" data-k="${k}"><span class="l">${k+1}</span><span>${esc(t)}</span></button>`).join("")+`</div>`;
@@ -2236,6 +2249,15 @@ function drawStep(){
       v.querySelectorAll(".opt").forEach(x=>x.disabled=true);
       v.querySelectorAll(".opt")[rk].classList.add("ok"); if(k!==rk) b.classList.add("bad");
       fin(k===rk);
+    });
+  }else if(s.type==="qs"){
+    setMarker($("ib"),s.q.x,s.q.y,s.q.r,"hl");
+    const rk=s.view.findIndex(o=>o.ok);
+    v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(r.lock)return; const k=+b.dataset.k;
+      v.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      v.querySelectorAll(".opt")[rk].classList.add("ok"); if(k!==rk) b.classList.add("bad");
+      fin(k===rk, esc(s.q.iz));
     });
   }else if(s.type==="sol2"){
     v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
