@@ -2040,7 +2040,7 @@ async function solStatic(grade){
 }
 /* Qismini top: darslik rasmlari (qism-<sinf>.json) */
 async function qismStatic(grade){
-  if(grade!==6) return [];
+  if(grade!==6&&grade!==8) return [];
   try{
     const r=await fetch("qism-"+grade+".json",{cache:"no-cache"}); if(!r.ok) return [];
     const a=await r.json();
