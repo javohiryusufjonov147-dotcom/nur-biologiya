@@ -2038,6 +2038,14 @@ async function solStatic(grade){
     return a.map(s=>({kind:"solishtirish",title:"Solishtirish",data:{pair:s}}));
   }catch(_){return []}
 }
+/* Aralash rasmli test: 6–9-sinf (rasm-aralash.json). Bitta rasmning savollari ketma-ket keladi */
+async function mixStatic(){
+  try{
+    const r=await fetch("rasm-aralash.json",{cache:"no-cache"}); if(!r.ok) return [];
+    const a=await r.json();
+    return a.map(s=>({kind:"rasmli",title:"Aralash test · "+s.g+"-sinf",data:{set:s}}));
+  }catch(_){return []}
+}
 /* Qismini top: darslik rasmlari (qism-<sinf>.json) */
 async function qismStatic(grade){
   if(![6,8,9,10].includes(grade)) return [];
@@ -2061,10 +2069,12 @@ async function renderImages(){
   }
   const grade=c.grade||6;
   const {data,error}=await sb.from("exercises").select("*").eq("kind",c.kind).eq("grade",grade).order("created_at",{ascending:false});
-  v.innerHTML=head(EK[c.kind][1])+gradeChips(grade)+`<div id="exl"></div>`;
+  const mix=c.kind==="rasmli"?await mixStatic():[];
+  v.innerHTML=head(EK[c.kind][1])+(mix.length?`<button class="btn" id="goMix" type="button" style="margin:12px 0 4px">🔥 Aralash test · 6–9-sinf${state.isTeacher?"":" · 5 ☄️ Nur"}</button><p class="muted" style="margin-bottom:14px">${mix.length} ta rasm, ${mix.reduce((n,e)=>n+e.data.set.qs.length,0)} ta murakkab savol</p>`:"")+gradeChips(grade)+`<div id="exl"></div>`;
   $("bk").onclick=()=>go("images");
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go("images",null,{kind:c.kind,grade:+b.dataset.g}));
   const box=$("exl");
+  if(mix.length) $("goMix").onclick=async()=>{ if(await payNur(c.kind)) startRun(mix,{kind:c.kind,grade},true) };
   if(error){msgErr(box,error);return}
   const list=data||[];
   const stat=c.kind==="solishtirish"?await solStatic(grade):c.kind==="qismi"?await qismStatic(grade):[];
@@ -2074,14 +2084,7 @@ async function renderImages(){
     ${state.isTeacher&&nPair?`<p class="muted" style="margin-top:14px">Tayyor toʻplam: ${stat.length} ta rasm, ${nPair} ta savol (dastur ichida tayyor)</p>`:""}
     ${state.isTeacher?`<h3 style="margin-top:22px">${list.length} ta mashq</h3>`+list.map(e=>`<div class="li">${e.image_path?`<img class="thumb" src="${esc(imgUrl(e.image_path))}" alt="">`:""}
       <div class="grow"><b>${esc(e.title)}</b></div><button class="btn danger small" data-x="${e.id}" type="button">Oʻchirish</button></div>`).join(""):""}`;
-  $("go15").onclick=async()=>{
-    if(!state.isTeacher){
-      const {data:nb,error:ne}=await sb.rpc("nur_spend",{p_ref:c.kind});
-      if(ne){ toast(/yetarli/i.test(ne.message)?"Nur yetarli emas. Dars va test ishlab Nur toʻplang ☄️":"Xatolik: "+ne.message); return }
-      state.nur=Number(nb||0);
-    }
-    startRun(list.concat(stat),{kind:c.kind,grade});
-  };
+  $("go15").onclick=async()=>{ if(await payNur(c.kind)) startRun(list.concat(stat),{kind:c.kind,grade}) };
   box.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{
     const e=list.find(x=>String(x.id)===b.dataset.x);
     if(!confirm(`“${e.title}” ni oʻchirasizmi?`))return;
@@ -2089,6 +2092,13 @@ async function renderImages(){
     const {error}=await sb.from("exercises").delete().eq("id",e.id);
     toast(error?"Oʻchmadi":"Oʻchirildi"); go("images",null,{kind:c.kind,grade});
   });
+}
+
+async function payNur(kind){
+  if(state.isTeacher) return true;
+  const {data,error}=await sb.rpc("nur_spend",{p_ref:kind});
+  if(error){ toast(/yetarli/i.test(error.message)?"Nur yetarli emas. Dars va test ishlab Nur toʻplang ☄️":"Xatolik: "+error.message); return false }
+  state.nur=Number(data||0); return true;
 }
 
 /* ---------- ustoz: mashq qoʻshish ---------- */
@@ -2178,13 +2188,13 @@ function renderExForm(){
 }
 
 /* ---------- oʻquvchi: mashq ishlash ---------- */
-function startRun(list,back){
+function startRun(list,back,grouped){
   let steps=[];
   list.forEach(e=>{
     const d=e.data||{};
     if(d.pair){ d.pair.qs.forEach(q=>steps.push({type:"sol2",e,s:d.pair,q})); return; }
     if(e.kind==="solishtirish" && !(d.a&&d.b&&d.a.items&&d.b.items)) return;
-    if(e.kind==="rasmli" && !(Array.isArray(d.opts)&&d.opts.length)) return;
+    if(e.kind==="rasmli" && !d.set && !(Array.isArray(d.opts)&&d.opts.length)) return;
     if(d.set){ d.set.qs.forEach(q=>steps.push({type:"qs",e,q,view:shuffle([{t:q.a,ok:true}].concat(q.w.map(t=>({t}))))})); return; }
     if(e.kind==="qismi" && !(e.image_path&&d.x!=null)) return;
     if(e.kind==="solishtirish"){
@@ -2204,7 +2214,9 @@ function startRun(list,back){
     }
   });
   if(!steps.length){toast("Bu mashqlar hali toʻliq toʻldirilmagan.");return}
-  state.ex={steps:shuffle(steps).slice(0,15),i:0,ok:0,back}; state.learning=true;
+  /* grouped: rasmlar aralashadi, lekin bitta rasm savollari yonma-yon qoladi */
+  const order=grouped?shuffle([...new Set(steps.map(s=>s.e))]).flatMap(e=>steps.filter(s=>s.e===e)):shuffle(steps);
+  state.ex={steps:order.slice(0,15),i:0,ok:0,back}; state.learning=true;
   state.ctx={view:"run"};
   drawStep();
 }
@@ -2218,7 +2230,7 @@ function drawStep(){
       +`<h2 style="font-size:20px;line-height:1.4">${esc(d.q)}</h2><div id="opts">`
       +s.view.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="l">${LET[k]}</span><span>${esc(o.t)}</span></button>`).join("")+`</div>`;
   }else if(s.type==="qs"){
-    body=`<h2 style="font-size:20px;line-height:1.4">${esc(s.q.q)}</h2><div class="imgbox qimg" id="ib"><img src="${esc(e.data.set.img)}" alt="" draggable="false"></div><div id="opts">`
+    body=`<h2 style="font-size:20px;line-height:1.4;white-space:pre-line">${esc(s.q.q)}</h2><div class="imgbox qimg" id="ib"><img src="${esc(e.data.set.img)}" alt="" draggable="false"></div><div id="opts">`
       +s.view.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="l">${LET[k]}</span><span>${esc(o.t)}</span></button>`).join("")+`</div>`;
   }else if(s.type==="sol2"){
     body=`<div class="imgbox" style="background:#0f1b2d">${s.s.img}</div><h2 style="font-size:20px;line-height:1.4">${esc(s.q[0])}</h2><div id="opts">`
@@ -2251,7 +2263,7 @@ function drawStep(){
       fin(k===rk);
     });
   }else if(s.type==="qs"){
-    setMarker($("ib"),s.q.x,s.q.y,s.q.r,"hl");
+    if(s.q.x!=null) setMarker($("ib"),s.q.x,s.q.y,s.q.r,"hl");
     const rk=s.view.findIndex(o=>o.ok);
     v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       if(r.lock)return; const k=+b.dataset.k;
